@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="SilverBirch">
+  <rect width="128" height="128" rx="64" fill="#0f766e"/>
+  <path d="M64 22c-8 18-22 30-34 38 14 2 24 10 30 24 6-14 16-22 30-24-12-8-26-20-26-38z" fill="#f4f7fa"/>
+  <path d="M64 48v58" stroke="#99f6e4" stroke-width="6" stroke-linecap="round"/>
+  <path d="M64 78l-12 10M64 90l10 8M64 66l12 8" stroke="#ccfbf1" stroke-width="4" stroke-linecap="round"/>
+</svg>

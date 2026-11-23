@@ -1,70 +1,59 @@
-/*Blog Cards Layout*/
 @import "../../_globalColor";
 
-.square {
-  width: 440px;
-  height: 430px;
-  background: $textColorDark;
-  border-radius: 4px;
-  box-shadow: 0px 20px 50px $darkBoxShadow;
-  -webkit-transition: all 0.3s ease;
-  -o-transition: all 0.3s ease;
-  transition: all 0.3s ease;
-  margin-top: 30px;
-}
-
-.square:hover {
-  box-shadow: 0 20px 40px $lightBoxShadow;
+.blog-header {
+  margin-bottom: 0.5rem;
 }
 
 .blog-header-text {
-  font-size: 56px;
-  font-weight: 400;
+  font-family: "Syne", "Sora", sans-serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin: 0 0 0.65rem;
+  color: $titleColor;
+}
+
+.dark-mode.blog-header-text,
+.dark-mode .blog-header-text {
+  color: $textColorDark;
 }
 
 .blog-subtitle {
-  text-transform: uppercase;
+  margin: 0;
+  max-width: 40rem;
+  font-size: clamp(1rem, 1.6vw, 1.12rem);
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #2f3f4f;
 }
-.blog-main-div > * {
-  flex: 1;
-  margin-bottom: 30px;
+
+.dark-mode.blog-subtitle,
+.dark-mode .blog-subtitle {
+  color: #d7e2ec;
 }
+
 .blog-main-div {
   display: flex;
+  margin-top: 1.75rem;
 }
-.blog-image-div > img {
-  max-width: 100%;
-  height: auto;
-}
+
 .blog-text-div {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
-  gap: 32px;
-}
-.subTitle {
-  color: $subTitle;
+  width: 100%;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 1.25rem;
 }
 
-/* Media Query */
-@media (max-width: 1380px) {
-  .blog-header-text {
-    font-size: 40px;
-  }
-}
 @media (max-width: 768px) {
-  .blog-header-text {
-    font-size: 30px;
-    text-align: center;
-  }
+  .blog-header-text,
   .blog-subtitle {
-    font-size: 16px;
-    line-height: normal;
     text-align: center;
   }
-}
 
-@media screen and (max-width: 480px) and (min-width: 300px) {
-  .blog-text-div {
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  .blog-subtitle {
+    margin-inline: auto;
   }
 }

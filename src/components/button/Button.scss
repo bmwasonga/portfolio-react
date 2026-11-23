@@ -1,47 +1,66 @@
 @import "../../_globalColor";
 
 .main-button {
-  background-color: $buttonColor;
-  border: solid 1px $buttonColor;
-  color: $textColorDark;
+  --btn-bg: #{$buttonColor};
+  --btn-fg: #{$textColorDark};
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  background: linear-gradient(135deg, $buttonColor, $buttonHover);
+  border: 1px solid transparent;
+  color: var(--btn-fg);
   font-weight: 700;
   width: max-content;
-  padding: 13px 22px;
-  margin-right: 50px;
-  text-transform: uppercase;
-  border-radius: 6px;
+  padding: 0.9rem 1.35rem;
+  text-transform: none;
+  border-radius: 999px;
   text-align: center;
   text-decoration: none;
-  display: block;
-  margin-top: 20px;
-  font-size: 16px;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
   cursor: pointer;
-  transition: all 0.3s ease-in-out 0s;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease,
+    color 0.25s ease;
+  box-shadow: 0 12px 30px rgba(15, 118, 110, 0.28);
 }
+
 .main-button:hover {
-  background-color: $darkBoxShadow2;
-  color: $buttonColor;
-  transition: all 0.3s ease 0s;
   transform: translateY(-3px);
+  box-shadow: 0 18px 36px rgba(15, 118, 110, 0.35);
+  color: $textColorDark;
 }
+
+.main-button.is-ghost {
+  background: transparent;
+  color: inherit;
+  border-color: rgba(15, 118, 110, 0.4);
+  box-shadow: none;
+}
+
+.main-button.is-ghost:hover {
+  background: rgba(20, 184, 166, 0.12);
+  border-color: $buttonHover;
+  color: $buttonColor;
+}
+
+.dark-mode .main-button.is-ghost:hover {
+  color: $buttonHover;
+}
+
 .project-button {
   display: flex;
   justify-content: center;
   margin-top: 20px;
 }
+
 .project-button > .main-button {
   margin-right: 0 !important;
 }
-/* Media Query */
+
 @media (max-width: 768px) {
   .main-button {
-    font-size: 15px;
-    padding: 12px 18px;
-    margin-right: 0px;
-  }
-}
-@media (max-width: 320px) {
-  .main-button {
-    font-size: 12px;
+    font-size: 0.9rem;
+    padding: 0.8rem 1.15rem;
   }
 }

@@ -32,12 +32,10 @@
 
 .education-text-school {
   margin: 0;
-  font-size: 28px;
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
   font-weight: 700;
-  text-overflow: ellipsis;
-  overflow: hidden;
-  white-space: nowrap;
-  height: 27px;
+  line-height: 1.25;
+  overflow-wrap: break-word;
 }
 
 .education-roundedimg {
@@ -96,8 +94,8 @@
     font-size: 16px;
   }
   .education-text-school {
-    font-size: 20px;
-    height: 23px;
+    font-size: 1.25rem;
+    height: auto;
   }
   .education-text-duration {
     font-size: 16px;

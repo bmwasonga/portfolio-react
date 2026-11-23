@@ -1,11 +1,13 @@
 @import "../../_globalColor";
 
 .repo-card-div {
+  display: block;
   color: $githubRepoCardColor;
   background-color: $lightBackground2;
   box-shadow: $lightBoxShadowDark 0px 10px 30px -15px;
   padding: 2rem;
   cursor: pointer;
+  text-decoration: none;
   -webkit-transition: all 0.3s ease;
   -o-transition: all 0.3s ease;
   transition: all 0.3s ease;
@@ -54,16 +56,13 @@
 }
 
 .repo-name {
-  white-space: nowrap;
-  text-overflow: ellipsis;
   color: $githubRepoCardRepoNameColor;
-  margin-bottom: 0.75rem;
-  font-size: 25px;
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.1rem, 2vw, 1.45rem);
   font-weight: 700;
-  letter-spacing: -0.5px;
-  overflow: hidden;
-  margin: 0px;
-  height: 30px;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  overflow-wrap: break-word;
 }
 
 .repo-star-svg {
@@ -71,10 +70,8 @@
 }
 
 .repo-description {
-  overflow: hidden;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
+  line-height: 1.55;
+  overflow-wrap: break-word;
 }
 
 .dark-card-mode {

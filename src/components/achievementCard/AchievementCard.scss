@@ -1,21 +1,23 @@
 @import "../../_globalColor";
 
 .card-image {
-  max-width: 100%;
+  max-width: 160px;
+  max-height: 160px;
+  width: auto;
   height: auto;
-  width: 250px;
+  object-fit: contain;
 }
 .card-title {
   color: $titleColor;
-  font-size: 22px;
-  line-height: 24px;
+  font-size: 1.25rem;
+  line-height: 1.35;
   font-weight: 700;
   margin: 15px 0 0 0;
 }
 .card-subtitle {
   color: $cardSubtitle;
-  font-size: 17px;
-  line-height: 1.5rem;
+  font-size: 1rem;
+  line-height: 1.55;
 }
 .certificate-card {
   background-color: $lightBackground2;
@@ -38,9 +40,13 @@
 }
 .certificate-image-div {
   position: relative;
-  height: 250px;
+  min-height: 180px;
+  height: auto;
   overflow: hidden;
   text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .achievement-cards-div {
   display: grid;
@@ -53,9 +59,10 @@
   flex-wrap: wrap;
   justify-content: center;
 }
-.certificate-card-footer span.certificate-tag {
+.certificate-card-footer a.certificate-tag {
   background: $buttonColor;
   color: $lightBackground3;
+  text-decoration: none;
   vertical-align: middle;
   align-items: center;
   border-radius: 4px;
@@ -70,6 +77,6 @@
   cursor: pointer;
   transition: 0.2s ease-in;
 }
-span.certificate-tag:hover {
+a.certificate-tag:hover {
   background: $buttonHover;
 }

@@ -1,40 +1,50 @@
-@import '../../_globalColor';
+@import "../../_globalColor";
 
 .contact-div-main {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: center;
 }
 
 .dark-mode a {
   color: $textColorDark;
 }
 
-.contact-div-main > * {
-  flex: 1;
-}
-
 .contact-title {
-  font-size: 65px;
-  font-weight: 400;
+  font-family: "Syne", "Sora", sans-serif;
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  margin: 0 0 0.75rem;
 }
 
 .contact-detail,
 .contact-detail-email {
-  margin-top: 20px;
-  font-size: 40px;
-  font-weight: 400;
-  color: $subTitle;
+  margin-top: 0.85rem;
+  display: inline-block;
+  font-size: clamp(1.25rem, 3vw, 2rem);
+  font-weight: 600;
+  color: $buttonColor;
   text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.dark-mode .contact-detail,
+.dark-mode .contact-detail-email {
+  color: $buttonHover;
 }
 
 .contact-detail:hover,
 .contact-detail-email:hover {
-  color: $textColor;
-  text-shadow: 2px 1px 2px $contactDetailHoverTS;
-  transition: all 0.3s;
+  color: $buttonHover;
+  transform: translateX(3px);
 }
 
 .contact-subtitle {
-  text-transform: uppercase;
+  text-transform: none;
+  letter-spacing: 0.01em;
+  max-width: 34rem;
 }
 
 .contact-text-div {
@@ -42,46 +52,29 @@
 }
 
 .contact-margin-top {
-  margin-top: 4rem;
+  margin-top: 2rem;
 }
 
-.contact-image-div > img {
+.contact-image-div > img,
+.contact-image-div > div {
   max-width: 100%;
   height: auto;
-  margin-left: 1.5rem;
-  margin-top: -4rem;
 }
 
-/* Media Query */
-@media (max-width: 1380px), (max-width: 768px) {
-  .contact-title {
-    font-size: 56px;
-    font-weight: 400;
-    text-align: center;
+@media (max-width: 900px) {
+  .contact-div-main {
+    grid-template-columns: 1fr;
   }
 
-  .contact-title {
-    font-size: 40px;
+  .contact-header {
     text-align: center;
   }
 
   .contact-subtitle {
-    font-size: 16px;
-    line-height: normal;
-    text-align: center;
-  }
-
-  .contact-text-div {
-    text-align: center;
-    margin-top: 1.5rem;
-  }
-
-  .contact-detail,
-  .contact-detail-email {
-    font-size: 20px;
+    margin-inline: auto;
   }
 
   .contact-image-div {
-    display: none;
+    order: -1;
   }
 }

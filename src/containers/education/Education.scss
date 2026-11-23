@@ -1,50 +1,28 @@
 .education-heading {
-  font-size: 56px;
-  font-weight: 400;
+  font-family: "Syne", "Sora", sans-serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
 }
 
 .education-section {
   display: flex;
   flex-direction: column;
-  width: 90%;
-  padding: 20px 0px;
-  margin: 0px auto;
-  margin-top: 2rem;
-}
-
-.education-section > * {
-  flex: 1;
-  margin-bottom: 30px;
+  width: min(1120px, 92%);
+  padding: 4.5rem 0 1rem;
+  margin: 0 auto;
 }
 
 .education-card-container {
   display: flex;
   flex-direction: column;
-  padding-top: 20px;
-}
-
-@media (max-width: 1380px) {
-  .education-card-container {
-    padding-top: 0px;
-  }
-  .education-heading {
-    font-size: 40px;
-  }
-  .education-text-subtitle {
-    font-size: 18px;
-    text-align: center;
-  }
+  padding-top: 1.25rem;
+  gap: 1rem;
 }
 
 @media (max-width: 768px) {
-  .education-card-container {
-    padding-top: 0px;
-  }
-  .education-heading {
-    font-size: 30px;
-    text-align: center;
-  }
+  .education-heading,
   .education-text-subtitle {
-    font-size: 16px;
+    text-align: center;
   }
 }

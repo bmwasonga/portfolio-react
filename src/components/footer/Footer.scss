@@ -1,15 +1,19 @@
 @import "../../_globalColor";
 
-.footer-text {
-  text-align: center;
-  color: $subTitle !important;
-}
-
-.dark-mode {
-  color: $textColorDark !important;
-}
-
 .footer-div {
-  margin-top: 2rem;
-  padding-bottom: 1rem;
+  margin-top: 3rem;
+  padding: 2rem 1rem 2.5rem;
+  border-top: 1px solid rgba(15, 118, 110, 0.18);
+  text-align: center;
+}
+
+.footer-text {
+  margin: 0;
+  color: $subTitle !important;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+}
+
+.dark-mode .footer-text {
+  color: color-mix(in oklab, $textColorDark 70%, transparent) !important;
 }

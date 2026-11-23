@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Sora", ui-sans-serif, sans-serif;
+  --font-display: "Syne", "Sora", sans-serif;
+
+  --color-ink: #0b1220;
+  --color-ink-soft: #1a2433;
+  --color-mist: #f4f7fa;
+  --color-mist-deep: #e8eef3;
+  --color-teal: #0f766e;
+  --color-teal-bright: #14b8a6;
+  --color-amber: #f59e0b;
+  --color-subtitle: #5b6b7c;
+  --color-dark-bg: #071014;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply m-0 font-sans antialiased text-base leading-relaxed;
+    color: var(--color-ink);
+    background: var(--color-mist);
+    overflow-x: hidden;
+  }
+
+  .dark-mode,
+  .dark-mode body,
+  html.theme-dark body {
+    color: var(--color-mist);
+    background: var(--color-dark-bg);
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--color-teal-bright) 45%, white);
+    color: var(--color-ink);
+  }
+}
+
+@layer utilities {
+  .subTitle {
+    color: var(--color-subtitle);
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Glass nav — kept in globals so backdrop-filter isn't stripped from SCSS */
+.sticky-header {
+  -webkit-backdrop-filter: blur(22px) saturate(1.45);
+  backdrop-filter: blur(22px) saturate(1.45);
+}
+
+.sticky-header .menu-toggle,
+.sticky-header .menu {
+  -webkit-backdrop-filter: blur(18px) saturate(1.35);
+  backdrop-filter: blur(18px) saturate(1.35);
+}
+
+/* Atmospheric site shell */
+.site-shell {
+  position: relative;
+  min-height: 100vh;
+  transition: background 0.35s ease, color 0.35s ease;
+}
+
+.site-shell::before,
+.site-shell::after {
+  content: "";
+  position: fixed;
+  inset: auto;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 9999px;
+  filter: blur(80px);
+  opacity: 0.55;
+  animation: drift 18s ease-in-out infinite alternate;
+}
+
+.site-shell::before {
+  width: min(48vw, 520px);
+  height: min(48vw, 520px);
+  top: -8%;
+  right: -6%;
+  background: radial-gradient(
+    circle,
+    rgba(20, 184, 166, 0.45),
+    transparent 70%
+  );
+}
+
+.site-shell::after {
+  width: min(42vw, 460px);
+  height: min(42vw, 460px);
+  bottom: 8%;
+  left: -8%;
+  background: radial-gradient(
+    circle,
+    rgba(245, 158, 11, 0.28),
+    transparent 70%
+  );
+  animation-delay: -6s;
+}
+
+.site-shell.dark-mode {
+  background:
+    radial-gradient(1200px 600px at 85% -10%, rgba(20, 184, 166, 0.16), transparent 55%),
+    radial-gradient(900px 500px at -10% 80%, rgba(245, 158, 11, 0.1), transparent 50%),
+    linear-gradient(180deg, #071014 0%, #0b161c 50%, #071014 100%);
+  color: var(--color-mist);
+}
+
+.site-shell:not(.dark-mode) {
+  background:
+    radial-gradient(1000px 520px at 90% -5%, rgba(20, 184, 166, 0.18), transparent 55%),
+    radial-gradient(800px 480px at -5% 70%, rgba(245, 158, 11, 0.12), transparent 50%),
+    linear-gradient(180deg, #f7fafc 0%, #eef3f7 45%, #f4f7fa 100%);
+}
+
+.site-grid {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  opacity: 0.22;
+  background-image:
+    linear-gradient(rgba(15, 118, 110, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 118, 110, 0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+}
+
+.dark-mode .site-grid {
+  opacity: 0.14;
+  background-image:
+    linear-gradient(rgba(20, 184, 166, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20, 184, 166, 0.12) 1px, transparent 1px);
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(-4%, 6%, 0) scale(1.12);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}

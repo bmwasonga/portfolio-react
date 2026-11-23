@@ -50,8 +50,21 @@
 }
 
 .desc-prof {
-  line-height: 45px;
+  line-height: 1.6;
   font-size: 19px;
+  margin: 0.35rem 0;
+}
+
+.desc-prof .contact-detail,
+.desc-prof .contact-detail-email {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(20, 184, 166, 0.45);
+}
+
+.desc-prof .contact-detail:hover,
+.desc-prof .contact-detail-email:hover {
+  color: $contactDetailHoverTS;
 }
 
 .subTitle {

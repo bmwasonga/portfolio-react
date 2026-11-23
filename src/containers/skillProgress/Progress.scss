@@ -1,70 +1,59 @@
 @import "../../_globalColor";
 
 .meter {
-  height: 20px;
+  height: 12px;
   position: relative;
   background: $progressBarBackground;
-  -moz-border-radius: 25px;
-  -webkit-border-radius: 25px;
-  border-radius: 25px;
+  border-radius: 999px;
+  overflow: hidden;
 }
+
+.dark-mode .meter {
+  background: rgba(255, 255, 255, 0.08);
+}
+
 .meter > span {
   display: block;
   height: 100%;
-  border-top-right-radius: 6px;
-  border-bottom-right-radius: 6px;
-  border-top-left-radius: 20px;
-  border-bottom-left-radius: 20px;
-  background-color: $progressBarSpanBG;
+  border-radius: 999px;
+  background: linear-gradient(90deg, $buttonColor, $buttonHover, #f59e0b);
+  background-size: 200% 100%;
+  animation: shimmer 2.8s linear infinite;
   position: relative;
   overflow: hidden;
 }
+
 .skill {
-  line-height: 3.5vw;
+  margin-bottom: 1.35rem;
 }
-.skill-bars {
-  font-size: 28px;
-  width: 40%;
+
+.skill p {
+  margin: 0 0 0.45rem;
+  font-weight: 600;
 }
+
 .skills-container {
-  display: flex;
-  width: 90%;
-  padding: 20px 10px;
-  margin: 0px auto;
-  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  width: min(1120px, 92%);
+  padding: 4.5rem 0 1rem;
+  margin: 0 auto;
+  align-items: center;
 }
-.skills-container > * {
-  flex: 1;
-  margin-bottom: 30px;
-}
-.skills-image > img {
-  margin-left: 80px;
-  max-width: 90%;
+
+.skills-image > img,
+.skills-image > div {
+  max-width: 100%;
   height: auto;
 }
 
-/* Media Query */
-
-@media (max-width: 1456px) {
-  .skills-bar {
-    line-height: 4rem;
-  }
-  .skills-image {
-    display: none;
-    order: 2;
-  }
-}
-
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   .skills-container {
-    flex-direction: column;
+    grid-template-columns: 1fr;
   }
-  .skills-bar {
-    line-height: 3rem;
-    margin: 20px;
-  }
+
   .skills-image {
-    display: none;
-    order: 2;
+    order: -1;
   }
 }

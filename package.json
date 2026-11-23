@@ -1,52 +1,37 @@
 {
-  "homepage": "https://wasonga.me/",
   "name": "bmwasonga.github.io",
   "version": "0.1.0",
   "private": true,
-  "dependencies": {
-    "colorthief": "^2.3.2",
-    "enzyme": "^3.11.0",
-    "enzyme-adapter-react-16": "^1.15.6",
-    "gh-pages": "^3.2.3",
-    "jest-canvas-mock": "^2.3.1",
-    "react": "^17.0.2",
-    "react-dom": "^17.0.2",
-    "react-easy-emoji": "^1.6.1",
-    "react-headroom": "^3.1.1",
-    "react-lottie": "^1.2.3",
-    "react-reveal": "^1.2.2",
-    "react-scripts": "^4.0.3",
-    "react-test-renderer": "^17.0.2",
-    "react-twitter-embed": "3.0.3",
-    "sass": "^1.39.0"
-  },
   "scripts": {
-    "predeploy": "yarn run build",
-    "start": "node fetch.js && react-scripts start",
-    "build": "node fetch.js && react-scripts build",
-    "deploy": "gh-pages -b master -d build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject",
-    "format": "prettier --write \"./**/*.{js,css,json,scss}\"",
-    "check-format": "prettier -c \"./**/*.{js,css,json,scss}\""
+    "predeploy": "yarn build",
+    "dev": "node fetch.js && next dev",
+    "build": "node fetch.js && next build",
+    "start": "next start",
+    "deploy": "gh-pages -b master -d out",
+    "lint": "next lint",
+    "format": "prettier --write \"./**/*.{js,jsx,ts,tsx,css,json,scss}\"",
+    "check-format": "prettier -c \"./**/*.{js,jsx,ts,tsx,css,json,scss}\"",
+    "typecheck": "tsc --noEmit"
   },
-  "eslintConfig": {
-    "extends": "react-app"
-  },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
+  "dependencies": {
+    "colorthief": "^3.5.0",
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-easy-emoji": "^1.8.1",
+    "sass": "^1.108.2"
   },
   "devDependencies": {
-    "dotenv": "^10.0.0",
-    "prettier": "^2.3.2"
-  }
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "dotenv": "^18.0.10",
+    "gh-pages": "^6.3.0",
+    "postcss": "^8.5.33",
+    "prettier": "^3.10.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2"
+  },
+  "packageManager": "yarn@1.22.22"
 }

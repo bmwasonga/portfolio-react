@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Gonasi">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f766e"/>
+      <stop offset="55%" stop-color="#134e4a"/>
+      <stop offset="100%" stop-color="#071014"/>
+    </linearGradient>
+    <linearGradient id="a" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.2"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#g)"/>
+  <circle cx="980" cy="120" r="220" fill="url(#a)"/>
+  <circle cx="180" cy="520" r="160" fill="#14b8a6" fill-opacity="0.12"/>
+  <g fill="#f4f7fa">
+    <rect x="120" y="180" width="140" height="140" rx="28"/>
+    <rect x="280" y="180" width="140" height="140" rx="28" fill-opacity="0.72"/>
+    <rect x="440" y="180" width="140" height="140" rx="28" fill-opacity="0.45"/>
+    <rect x="120" y="340" width="140" height="140" rx="28" fill-opacity="0.55"/>
+    <rect x="280" y="340" width="140" height="140" rx="28" fill="#14b8a6"/>
+    <rect x="440" y="340" width="140" height="140" rx="28" fill-opacity="0.28"/>
+  </g>
+  <text x="650" y="300" font-family="Syne, Sora, Arial, sans-serif" font-size="84" font-weight="800" fill="#f4f7fa">Gonasi</text>
+  <text x="650" y="360" font-family="Sora, Arial, sans-serif" font-size="28" fill="#c5d2de">Interactive courses, block by block</text>
+</svg>

@@ -1,29 +1,16 @@
-# This file is the main docker file configurations
+FROM node:22-alpine AS build
 
-# Official Node JS runtime as a parent image
-FROM node:14.17.0
-
-# Set the working directory to ./app
 WORKDIR /app
 
-# Install app dependencies
-# A wildcard is used to ensure both package.json AND package-lock.json are copied
-# where available (yarn@5+)
-COPY package.json ./
+COPY package.json yarn.lock ./
+RUN yarn install --frozen-lockfile
 
-RUN apk add --no-cache git
-
-# Install any needed packages
-RUN yarn install
-
-# Audit fix yarn packages
-RUN yarn audit fix
-
-# Bundle app source
 COPY . /app
+RUN yarn build
 
-# Make port 3000 available to the world outside this container
-EXPOSE 3000
+FROM nginx:alpine
 
-# Run app.js when the container launches
-CMD ["yarn", "start"]
+COPY --from=build /app/out /usr/share/nginx/html
+EXPOSE 80
+
+CMD ["nginx", "-g", "daemon off;"]

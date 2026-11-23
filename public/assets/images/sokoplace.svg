@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Sokoplace">
+  <rect width="128" height="128" rx="64" fill="#334155"/>
+  <path d="M34 48h60l-6 42H40L34 48z" fill="none" stroke="#f4f7fa" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M44 48V40a20 20 0 0 1 40 0v8" fill="none" stroke="#14b8a6" stroke-width="6" stroke-linecap="round"/>
+</svg>

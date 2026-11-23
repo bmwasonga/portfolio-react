@@ -1,0 +1,52 @@
+import React, {useContext} from "react";
+import "./Blog.scss";
+import BlogCard from "../../components/blogCard/BlogCard";
+import {blogSection} from "../../portfolio";
+import {Fade} from "../../components/reveal/Reveal";
+import StyleContext from "../../contexts/StyleContext";
+export default function Blogs() {
+  const {isDark} = useContext(StyleContext);
+  if (!blogSection.display) {
+    return null;
+  }
+  return (
+    <Fade bottom duration={1000} distance="20px">
+      <div className="main" id="blogs">
+        <div className="blog-header">
+          <h2
+            className={
+              isDark ? "dark-mode blog-header-text" : "blog-header-text"
+            }
+          >
+            {blogSection.title}
+          </h2>
+          <p
+            className={
+              isDark ? "dark-mode blog-subtitle" : "blog-subtitle"
+            }
+          >
+            {blogSection.subtitle}
+          </p>
+        </div>
+        <div className="blog-main-div">
+          <div className="blog-text-div">
+            {blogSection.blogs.map((blog, i) => {
+              return (
+                <BlogCard
+                  key={i}
+                  isDark={isDark}
+                  blog={{
+                    url: blog.url,
+                    image: blog.image,
+                    title: blog.title,
+                    description: blog.description
+                  }}
+                />
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </Fade>
+  );
+}
