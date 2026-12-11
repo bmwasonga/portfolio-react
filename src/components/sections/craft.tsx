@@ -1,30 +1,27 @@
-"use client";
-
-import {skillsSection} from "@/content/portfolio";
-import {Fade} from "@/components/ui/reveal";
+import {craft} from "@/content/portfolio";
 
 export function Craft() {
-  if (!skillsSection.display) return null;
-
   return (
-    <Fade bottom duration={900} distance="24px">
-      <section className="section" id="skills">
-        <p className="section-kicker">Practice</p>
-        <h2 className="section-title">{skillsSection.title}</h2>
-        <p className="section-lede">{skillsSection.subTitle}</p>
-        <div className="craft-grid">
-          <ul className="craft-points">
-            {skillsSection.skills.map((skill) => (
-              <li key={skill}>{skill}</li>
+    <section className="section" id="craft">
+      <div className="wrap">
+        <div className="section-head">
+          <p className="eyebrow">Practice</p>
+          <h2>Craft</h2>
+          <p>What I reach for when shipping product.</p>
+        </div>
+        <div className="craft">
+          <ul>
+            {craft.points.map((point) => (
+              <li key={point}>{point}</li>
             ))}
           </ul>
-          <div className="skill-cloud" aria-label="Technologies">
-            {skillsSection.softwareSkills.map((skill) => (
-              <span key={skill}>{skill}</span>
+          <div className="stack" aria-label="Technologies">
+            {craft.stack.map((item) => (
+              <span key={item}>{item}</span>
             ))}
           </div>
         </div>
-      </section>
-    </Fade>
+      </div>
+    </section>
   );
 }

@@ -1,26 +1,22 @@
-"use client";
-
-import {contactInfo} from "@/content/portfolio";
-import {Fade} from "@/components/ui/reveal";
+import {site} from "@/content/portfolio";
 
 export function Contact() {
   return (
-    <Fade bottom duration={900} distance="24px">
-      <section className="contact-band" id="contact">
-        <div className="section">
-          <p className="section-kicker">Contact</p>
-          <h2 className="section-title">{contactInfo.title}</h2>
-          <div className="contact-panel">
-            <p className="section-lede">{contactInfo.subtitle}</p>
-            <div className="contact-links">
-              <a href={`mailto:${contactInfo.email_address}`}>
-                {contactInfo.email_address}
-              </a>
-              <a href={`tel:${contactInfo.number}`}>{contactInfo.number}</a>
-            </div>
+    <section className="contact" id="contact">
+      <div className="wrap">
+        <p className="eyebrow">Contact</p>
+        <h2>Let’s build</h2>
+        <div className="contact-grid">
+          <p>
+            React or Next.js product work, community collaboration, or a hello —
+            inbox is open. English & Swahili.
+          </p>
+          <div className="contact-links">
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+            <a href={`tel:${site.phone}`}>{site.phone}</a>
           </div>
         </div>
-      </section>
-    </Fade>
+      </div>
+    </section>
   );
 }

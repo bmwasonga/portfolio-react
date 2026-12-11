@@ -1,87 +1,57 @@
 "use client";
 
 import {useEffect, useState} from "react";
-import {ThemeToggle} from "@/components/ui/theme-toggle";
-import {useTheme} from "@/providers/theme-provider";
-import {
-  greeting,
-  workExperiences,
-  skillsSection,
-  bigProjects,
-  writingSection,
-} from "@/content/portfolio";
+import {site} from "@/content/portfolio";
+
+const links = [
+  {href: "#work", label: "Work"},
+  {href: "#experience", label: "Experience"},
+  {href: "#craft", label: "Craft"},
+  {href: "#writing", label: "Writing"},
+  {href: "#contact", label: "Contact"},
+];
 
 export function Header() {
-  const {isDark} = useTheme();
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [solid, setSolid] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 48);
+    const onScroll = () => setSolid(window.scrollY > 40);
     onScroll();
     window.addEventListener("scroll", onScroll, {passive: true});
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
-
-  type NavLink = {href: string; label: string};
-  const links: NavLink[] = (
-    [
-      bigProjects.display && {href: "#projects", label: "Work"},
-      workExperiences.display && {href: "#experience", label: "Experience"},
-      skillsSection.display && {href: "#skills", label: "Craft"},
-      writingSection.display && {href: "#writing", label: "Writing"},
-      {href: "#contact", label: "Contact"},
-    ] as Array<NavLink | false>
-  ).filter((link): link is NavLink => Boolean(link));
-
   return (
-    <div
-      className={`sticky-header ${scrolled || open ? "is-scrolled" : ""} ${
-        isDark ? "is-dark" : "is-light"
-      }`}
-    >
-      <header className="header">
-        <a href="#greeting" className="logo" onClick={() => setOpen(false)}>
-          <span className="logo-brace">&lt;</span>
-          {greeting.username}
-          <span className="logo-brace">/&gt;</span>
+    <div className={`nav ${solid || open ? "is-solid" : ""}`}>
+      <div className="wrap nav-inner">
+        <a href="#top" className="brand" onClick={() => setOpen(false)}>
+          <span>&lt;</span>
+          {site.name}
+          <span>/&gt;</span>
         </a>
 
         <button
-          className={`menu-toggle ${open ? "is-open" : ""}`}
-          aria-label="Toggle navigation"
+          type="button"
+          className="nav-toggle"
+          aria-label="Menu"
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
-          type="button"
         >
           <span />
           <span />
         </button>
 
-        <nav className={`menu ${open ? "is-open" : ""}`}>
-          <ul>
-            {links.map((link) => (
-              <li key={link.href}>
-                <a href={link.href} onClick={() => setOpen(false)}>
-                  {link.label}
-                </a>
-              </li>
-            ))}
-            <li className="theme-item">
-              <ThemeToggle />
+        <ul className={`nav-links ${open ? "is-open" : ""}`}>
+          {links.map((link) => (
+            <li key={link.href}>
+              <a href={link.href} onClick={() => setOpen(false)}>
+                {link.label}
+              </a>
             </li>
-          </ul>
-        </nav>
-      </header>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }

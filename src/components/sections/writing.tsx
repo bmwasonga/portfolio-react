@@ -1,35 +1,29 @@
-"use client";
-
-import {writingSection} from "@/content/portfolio";
-import {Fade} from "@/components/ui/reveal";
+import {writing} from "@/content/portfolio";
 
 export function Writing() {
-  if (!writingSection.display) return null;
-
   return (
-    <Fade bottom duration={900} distance="24px">
-      <section className="section" id="writing">
-        <p className="section-kicker">Notes</p>
-        <h2 className="section-title">{writingSection.title}</h2>
-        <p className="section-lede">{writingSection.subtitle}</p>
-        <div className="writing-list">
-          {writingSection.links.map((link) => (
+    <section className="section" id="writing">
+      <div className="wrap">
+        <div className="section-head">
+          <p className="eyebrow">Notes</p>
+          <h2>Writing & portfolio</h2>
+          <p>Case studies, notes, and community signal.</p>
+        </div>
+        <div className="write">
+          {writing.map((item) => (
             <a
-              key={link.url}
-              className="writing-row"
-              href={link.url}
+              key={item.url}
+              href={item.url}
               target="_blank"
               rel="noopener noreferrer"
             >
-              <span className="writing-label">{link.label}</span>
-              <span className="writing-desc">{link.description}</span>
-              <span className="writing-arrow" aria-hidden="true">
-                →
-              </span>
+              <strong>{item.label}</strong>
+              <span>{item.description}</span>
+              <em aria-hidden="true">→</em>
             </a>
           ))}
         </div>
-      </section>
-    </Fade>
+      </div>
+    </section>
   );
 }

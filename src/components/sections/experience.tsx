@@ -1,34 +1,26 @@
-"use client";
-
-import {workExperiences} from "@/content/portfolio";
-import {Fade} from "@/components/ui/reveal";
+import {experience} from "@/content/portfolio";
 
 export function Experience() {
-  if (!workExperiences.display) return null;
-
   return (
-    <Fade bottom duration={900} distance="24px">
-      <section className="section" id="experience">
-        <p className="section-kicker">Career</p>
-        <h2 className="section-title">Experience</h2>
-        <p className="section-lede">
-          Product frontend, community leadership, and platform support.
-        </p>
-        <div className="experience-list">
-          {workExperiences.experience.map((job) => (
-            <article
-              key={`${job.company}-${job.date}`}
-              className="experience-row"
-            >
-              <p className="experience-date">{job.date}</p>
+    <section className="section" id="experience">
+      <div className="wrap">
+        <div className="section-head">
+          <p className="eyebrow">Career</p>
+          <h2>Experience</h2>
+          <p>Product frontend, community leadership, and platform support.</p>
+        </div>
+        <div className="jobs">
+          {experience.map((job) => (
+            <article key={`${job.company}-${job.date}`} className="job">
+              <time>{job.date}</time>
               <div>
-                <h3 className="experience-role">{job.role}</h3>
-                <p className="experience-company">{job.company}</p>
-                <p className="experience-desc">{job.desc}</p>
-                {job.descBullets?.length ? (
-                  <ul className="experience-bullets">
-                    {job.descBullets.map((bullet) => (
-                      <li key={bullet}>{bullet}</li>
+                <h3>{job.role}</h3>
+                <p className="co">{job.company}</p>
+                <p>{job.summary}</p>
+                {job.highlights ? (
+                  <ul>
+                    {job.highlights.map((item) => (
+                      <li key={item}>{item}</li>
                     ))}
                   </ul>
                 ) : null}
@@ -36,7 +28,7 @@ export function Experience() {
             </article>
           ))}
         </div>
-      </section>
-    </Fade>
+      </div>
+    </section>
   );
 }

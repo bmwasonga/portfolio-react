@@ -1,82 +1,62 @@
-"use client";
-
 import Image from "next/image";
-import {bigProjects} from "@/content/portfolio";
-import {Fade} from "@/components/ui/reveal";
+import {projects} from "@/content/portfolio";
 
 export function Work() {
-  if (!bigProjects.display) return null;
-
   return (
-    <Fade bottom duration={1000} distance="32px">
-      <section className="section section-work" id="projects">
-        <p className="section-kicker">Case studies</p>
-        <h2 className="section-title">{bigProjects.title}</h2>
-        <p className="section-lede">{bigProjects.subtitle}</p>
-
-        <div className="work-list">
-          {bigProjects.projects.map((project, index) => {
-            const primary = project.footerLink?.[0]?.url;
-            const n = String(index + 1).padStart(2, "0");
-            const featured = index === 0;
-            return (
-              <article
-                key={project.projectName}
-                className={`work-item${featured ? " is-featured" : ""}`}
-              >
-                <a
-                  className="work-visual"
-                  href={primary}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Open ${project.projectName}`}
-                >
-                  <Image
-                    src={project.image}
-                    alt=""
-                    fill
-                    sizes="(max-width: 860px) 100vw, 60vw"
-                    style={{objectFit: "cover"}}
-                  />
-                </a>
-                <div className="work-copy">
-                  <p className="work-index" aria-hidden="true">
-                    {n}
-                  </p>
-                  <h3>{project.projectName}</h3>
-                  {(project.role || project.year) && (
-                    <p className="work-meta">
-                      {[project.role, project.year].filter(Boolean).join(" · ")}
-                    </p>
-                  )}
-                  <p>{project.projectDesc}</p>
-                  {project.tags?.length ? (
-                    <ul className="work-tags" aria-label="Tags">
-                      {project.tags.map((tag) => (
-                        <li key={tag}>{tag}</li>
-                      ))}
-                    </ul>
-                  ) : null}
-                  {project.footerLink ? (
-                    <div className="work-links">
-                      {project.footerLink.map((link) => (
-                        <a
-                          key={link.url + link.name}
-                          href={link.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          {link.name}
-                        </a>
-                      ))}
-                    </div>
-                  ) : null}
-                </div>
-              </article>
-            );
-          })}
+    <section className="section" id="work">
+      <div className="wrap">
+        <div className="section-head">
+          <p className="eyebrow">Case studies</p>
+          <h2>Selected work</h2>
+          <p>Product engineering and community platforms.</p>
         </div>
-      </section>
-    </Fade>
+        <div className="work-list">
+          {projects.map((project, index) => (
+            <article key={project.name} className="work-item">
+              <a
+                className="work-media"
+                href={project.links[0]?.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Open ${project.name}`}
+              >
+                <Image
+                  src={project.image}
+                  alt=""
+                  fill
+                  sizes="(max-width: 860px) 100vw, 60vw"
+                  style={{objectFit: "cover"}}
+                />
+              </a>
+              <div className="copy">
+                <p className="idx">{String(index + 1).padStart(2, "0")}</p>
+                <h3>{project.name}</h3>
+                <p className="meta">
+                  {project.role} · {project.year}
+                </p>
+                <p>{project.summary}</p>
+                <ul className="tags">
+                  {project.tags.map((tag) => (
+                    <li key={tag}>{tag}</li>
+                  ))}
+                </ul>
+                <div className="links">
+                  {project.links.map((link) => (
+                    <a
+                      key={link.url}
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {link.name}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
