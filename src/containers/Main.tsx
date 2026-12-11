@@ -1,6 +1,6 @@
 "use client";
 
-import React, {useEffect, useState} from "react";
+import React from "react";
 import Header from "../components/header/Header";
 import Greeting from "./greeting/Greeting";
 import Skills from "./skills/Skills";
@@ -10,40 +10,18 @@ import Writing from "./writing/Writing";
 import Contact from "./contact/Contact";
 import Footer from "../components/footer/Footer";
 import Top from "./topbutton/Top";
-import {StyleProvider} from "../contexts/StyleContext";
+import {StyleProvider, useThemeState} from "../contexts/StyleContext";
 
-function getInitialDark() {
-  if (typeof window === "undefined") return false;
-  const stored = localStorage.getItem("isDark");
-  if (stored !== null) return JSON.parse(stored) as boolean;
-  return window.matchMedia("(prefers-color-scheme: dark)").matches;
-}
-
-export default function Main() {
-  const [isDark, setIsDark] = useState(false);
-  const [ready, setReady] = useState(false);
-
-  useEffect(() => {
-    setIsDark(getInitialDark());
-    setReady(true);
-  }, []);
-
-  useEffect(() => {
-    if (!ready) return;
-    document.documentElement.classList.toggle("theme-dark", isDark);
-    document.documentElement.classList.toggle("theme-light", !isDark);
-    localStorage.setItem("isDark", JSON.stringify(isDark));
-  }, [isDark, ready]);
-
-  const changeTheme = () => setIsDark((prev) => !prev);
+function PortfolioShell() {
+  const theme = useThemeState();
 
   return (
     <div
-      className={`site-shell ${isDark ? "dark-mode" : "light-mode"}`}
-      data-theme={isDark ? "dark" : "light"}
+      className={`site-shell ${theme.isDark ? "dark-mode theme-dark" : "light-mode"}`}
+      data-theme={theme.isDark ? "dark" : "light"}
     >
       <div className="site-grain" aria-hidden="true" />
-      <StyleProvider value={{isDark, changeTheme}}>
+      <StyleProvider value={theme}>
         <Header />
         <main>
           <Greeting />
@@ -58,4 +36,8 @@ export default function Main() {
       </StyleProvider>
     </div>
   );
+}
+
+export default function Main() {
+  return <PortfolioShell />;
 }

@@ -1,11 +1,42 @@
 import type {Metadata, Viewport} from "next";
 import type {ReactNode} from "react";
+import {Outfit, Syne} from "next/font/google";
 import "./globals.css";
 
+const outfit = Outfit({
+  subsets: ["latin"],
+  variable: "--font-outfit",
+  display: "swap",
+  weight: ["400", "500", "600", "700"],
+});
+
+const syne = Syne({
+  subsets: ["latin"],
+  variable: "--font-syne",
+  display: "swap",
+  weight: ["600", "700", "800"],
+});
+
 export const metadata: Metadata = {
-  title: "Ben Wasonga — Senior Frontend Engineer",
+  metadataBase: new URL("https://wasonga.me"),
+  title: {
+    default: "Ben Wasonga — Senior Frontend Engineer",
+    template: "%s · Ben Wasonga",
+  },
   description:
-    "Ben Wasonga is a Nairobi-based Senior Frontend Engineer at SilverBirch Studios, ReactDevsKe co-leader, and former Storyblok Technical Support Engineer.",
+    "Nairobi-based Senior Frontend Engineer at SilverBirch Studios. React / Next.js products, ReactDevsKe co-leader, former Storyblok Technical Support Engineer.",
+  applicationName: "Ben Wasonga",
+  authors: [{name: "Ben Wasonga", url: "https://wasonga.me"}],
+  creator: "Ben Wasonga",
+  keywords: [
+    "Ben Wasonga",
+    "Frontend Engineer",
+    "React",
+    "Next.js",
+    "Nairobi",
+    "ReactDevsKe",
+    "TypeScript",
+  ],
   icons: {
     icon: [
       {url: "/favicon-32x32.png", sizes: "32x32", type: "image/png"},
@@ -21,12 +52,24 @@ export const metadata: Metadata = {
       "React / Next.js engineer, ReactDevsKe co-leader, and community builder based in Nairobi.",
     type: "website",
     url: "https://wasonga.me/",
+    siteName: "Ben Wasonga",
+    locale: "en_KE",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Ben Wasonga — Senior Frontend Engineer",
+    description:
+      "React / Next.js engineer, ReactDevsKe co-leader, and community builder based in Nairobi.",
+    creator: "@ItsWasonga",
+  },
+  alternates: {
+    canonical: "https://wasonga.me/",
   },
 };
 
 export const viewport: Viewport = {
   themeColor: [
-    {media: "(prefers-color-scheme: light)", color: "#f5f6f3"},
+    {media: "(prefers-color-scheme: light)", color: "#f4f6f2"},
     {media: "(prefers-color-scheme: dark)", color: "#070e11"},
   ],
 };
@@ -36,29 +79,24 @@ const themeInitScript = `
   try {
     const stored = localStorage.getItem('isDark');
     const dark = stored === null
-      ? window.matchMedia('(prefers-color-scheme: dark)').matches
+      ? false
       : JSON.parse(stored);
     document.documentElement.classList.toggle('theme-dark', dark);
     document.documentElement.classList.toggle('theme-light', !dark);
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
   } catch (_) {}
 })();
 `;
 
 export default function RootLayout({children}: {children: ReactNode}) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${outfit.variable} ${syne.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{__html: themeInitScript}} />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
-          rel="stylesheet"
-        />
       </head>
       <body className="font-sans antialiased">{children}</body>
     </html>

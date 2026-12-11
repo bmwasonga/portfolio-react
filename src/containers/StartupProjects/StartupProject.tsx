@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import {bigProjects} from "../../portfolio";
 import {Fade} from "../../components/reveal/Reveal";
 
@@ -18,8 +19,12 @@ export default function StartupProject() {
           {bigProjects.projects.map((project, index) => {
             const primary = project.footerLink?.[0]?.url;
             const n = String(index + 1).padStart(2, "0");
+            const featured = index === 0;
             return (
-              <article key={project.projectName} className="work-item">
+              <article
+                key={project.projectName}
+                className={`work-item${featured ? " is-featured" : ""}`}
+              >
                 <a
                   className="work-visual"
                   href={primary}
@@ -27,14 +32,12 @@ export default function StartupProject() {
                   rel="noopener noreferrer"
                   aria-label={`Open ${project.projectName}`}
                 >
-                  <img
+                  <Image
                     src={project.image}
                     alt=""
-                    onError={(e) => {
-                      e.currentTarget.onerror = null;
-                      e.currentTarget.src =
-                        "/assets/images/project-fallback.svg";
-                    }}
+                    fill
+                    sizes="(max-width: 860px) 100vw, 60vw"
+                    style={{objectFit: "cover"}}
                   />
                 </a>
                 <div className="work-copy">

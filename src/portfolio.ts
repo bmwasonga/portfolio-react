@@ -143,7 +143,7 @@ const bigProjects = {
       ],
     },
     {
-      image: "/assets/images/socks.png",
+      image: "/assets/images/socks-cover.jpg",
       projectName: "Socks World",
       role: "Full-stack experiment",
       year: "2021",
