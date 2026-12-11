@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Marathon">
-  <rect width="128" height="128" rx="64" fill="#f59e0b"/>
-  <path d="M28 86c12-28 24-46 36-54 12 8 24 26 36 54" fill="none" stroke="#071014" stroke-width="10" stroke-linecap="round"/>
-  <circle cx="64" cy="40" r="10" fill="#071014"/>
-  <text x="64" y="108" text-anchor="middle" font-family="Syne, Arial, sans-serif" font-size="18" font-weight="800" fill="#071014">MX</text>
-</svg>

@@ -1,37 +1,27 @@
 "use client";
 
-import React, { useEffect } from "react";
-import "./Top.scss";
+import React, {useEffect, useState} from "react";
 
 export default function Top() {
+  const [visible, setVisible] = useState(false);
+
   useEffect(() => {
-    function scrollFunction() {
-      const button = document.getElementById("topButton");
-      if (!button) return;
-
-      if (
-        document.body.scrollTop > 20 ||
-        document.documentElement.scrollTop > 20
-      ) {
-        button.style.visibility = "visible";
-      } else {
-        button.style.visibility = "hidden";
-      }
-    }
-
-    scrollFunction();
-    window.addEventListener("scroll", scrollFunction);
-    return () => window.removeEventListener("scroll", scrollFunction);
+    const onScroll = () => setVisible(window.scrollY > 480);
+    onScroll();
+    window.addEventListener("scroll", onScroll, {passive: true});
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  function TopEvent() {
-    document.body.scrollTop = 0;
-    document.documentElement.scrollTop = 0;
-  }
+  if (!visible) return null;
 
   return (
-    <button onClick={TopEvent} id="topButton" title="Go to top">
-      <i className="fas fa-hand-point-up" aria-hidden="true"></i>
+    <button
+      type="button"
+      className="top-button"
+      aria-label="Back to top"
+      onClick={() => window.scrollTo({top: 0, behavior: "smooth"})}
+    >
+      ↑
     </button>
   );
 }

@@ -1,11 +1,10 @@
 "use client";
 
-import React, { useContext } from "react";
+import React, {useContext} from "react";
 import StyleContext from "../../contexts/StyleContext";
-import "./ToggleSwitch.scss";
 
-const ToggleSwitch = () => {
-  const { isDark, changeTheme } = useContext(StyleContext);
+export default function ToggleSwitch() {
+  const {isDark, changeTheme} = useContext(StyleContext);
 
   return (
     <button
@@ -21,6 +20,4 @@ const ToggleSwitch = () => {
       </span>
     </button>
   );
-};
-
-export default ToggleSwitch;
+}

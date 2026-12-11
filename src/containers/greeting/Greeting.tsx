@@ -1,57 +1,34 @@
 "use client";
 
-import React, { useContext } from "react";
-import "./Greeting.scss";
-import SocialMedia from "../../components/socialMedia/SocialMedia";
+import React from "react";
 import Button from "../../components/button/Button";
-import { greeting } from "../../portfolio";
-import StyleContext from "../../contexts/StyleContext";
+import SocialMedia from "../../components/socialMedia/SocialMedia";
+import {greeting} from "../../portfolio";
 
 export default function Greeting() {
-  const { isDark } = useContext(StyleContext);
-  if (!greeting.displayGreeting) {
-    return null;
-  }
+  if (!greeting.displayGreeting) return null;
 
   return (
-    <section
-      className={`hero ${isDark ? "hero-dark" : "hero-light"}`}
-      id="greeting"
-    >
-      <div className="hero-glow" aria-hidden="true" />
-      <div className="hero-intro">
-        <p className="hero-kicker">{greeting.kicker}</p>
-        <h1 className="hero-brand">
-          <span className="hero-brand-mark">&lt;</span>
-          <span className="hero-brand-name">{greeting.username}</span>
-          <span className="hero-brand-mark">/&gt;</span>
-        </h1>
+    <section className="hero" id="greeting" aria-label="Introduction">
+      <div className="hero-media" aria-hidden="true">
+        <img src={greeting.heroImage} alt="" />
+        <div className="hero-scrim" />
       </div>
-      <div className="greeting-main">
-        <div className="greeting-text-div">
-          <p className="hero-headline">{greeting.title}</p>
-          <p className={`hero-copy ${isDark ? "dark-mode" : "subTitle"}`}>
-            {greeting.subTitle}
-          </p>
-          <SocialMedia />
-          <div className="button-greeting-div">
-            <Button text="Contact me" href="#contact" />
-            <Button
-              text="See my resume"
-              newTab={true}
-              href={greeting.resumeLink}
-              variant="ghost"
-            />
-          </div>
+      <div className="hero-content">
+        <p className="hero-kicker">{greeting.kicker}</p>
+        <h1 className="hero-brand">{greeting.username}</h1>
+        <p className="hero-headline">{greeting.title}</p>
+        <p className="hero-copy">{greeting.subTitle}</p>
+        <div className="hero-actions">
+          <Button text="Contact me" href="#contact" />
+          <Button
+            text="Resume"
+            newTab
+            href={greeting.resumeLink}
+            variant="ghost"
+          />
         </div>
-        <div className="greeting-image-div">
-          <div className="hero-visual-frame">
-            <img
-              alt="Developer illustration"
-              src="/assets/images/manOnTable.svg"
-            />
-          </div>
-        </div>
+        <SocialMedia />
       </div>
     </section>
   );

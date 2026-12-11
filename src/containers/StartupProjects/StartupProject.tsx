@@ -1,91 +1,64 @@
-import React, {useContext} from "react";
-import "./StartupProjects.scss";
+"use client";
+
+import React from "react";
 import {bigProjects} from "../../portfolio";
 import {Fade} from "../../components/reveal/Reveal";
-import StyleContext from "../../contexts/StyleContext";
 
 export default function StartupProject() {
-  const {isDark} = useContext(StyleContext);
-  if (!bigProjects.display) {
-    return null;
-  }
-  return (
-    <Fade bottom duration={1000} distance="20px">
-      <div className="main" id="projects">
-        <div>
-          <h2 className="skills-heading">{bigProjects.title}</h2>
-          <p
-            className={
-              isDark
-                ? "dark-mode project-subtitle"
-                : "subTitle project-subtitle"
-            }
-          >
-            {bigProjects.subtitle}
-          </p>
+  if (!bigProjects.display) return null;
 
-          <div className="projects-container">
-            {bigProjects.projects.map((project, i) => {
-              return (
-                <div
-                  key={i}
-                  className={
-                    isDark
-                      ? "dark-mode project-card project-card-dark"
-                      : "project-card project-card-light"
-                  }
+  return (
+    <Fade bottom duration={900} distance="24px">
+      <section className="section" id="projects">
+        <p className="section-kicker">Portfolio</p>
+        <h2 className="section-title">{bigProjects.title}</h2>
+        <p className="section-lede">{bigProjects.subtitle}</p>
+
+        <div className="work-list">
+          {bigProjects.projects.map((project) => {
+            const primary = project.footerLink?.[0]?.url;
+            return (
+              <article key={project.projectName} className="work-item">
+                <a
+                  className="work-visual"
+                  href={primary}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Open ${project.projectName}`}
                 >
-                  <div className="project-image">
-                    <img
-                      src={
-                        project.image || "/assets/images/project-fallback.svg"
-                      }
-                      alt={project.projectName}
-                      className="card-image"
-                      onError={(e) => {
-                        e.currentTarget.onerror = null;
-                        e.currentTarget.src =
-                          "/assets/images/project-fallback.svg";
-                      }}
-                    />
-                  </div>
-                  <div className="project-detail">
-                    <h3
-                      className={isDark ? "dark-mode card-title" : "card-title"}
-                    >
-                      {project.projectName}
-                    </h3>
-                    <p
-                      className={
-                        isDark ? "dark-mode card-subtitle" : "card-subtitle"
-                      }
-                    >
-                      {project.projectDesc}
-                    </p>
-                    {project.footerLink ? (
-                      <div className="project-card-footer">
-                        {project.footerLink.map((link, idx) => (
-                          <a
-                            key={idx}
-                            className={
-                              isDark ? "dark-mode project-tag" : "project-tag"
-                            }
-                            href={link.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            {link.name}
-                          </a>
-                        ))}
-                      </div>
-                    ) : null}
-                  </div>
+                  <img
+                    src={project.image}
+                    alt=""
+                    onError={(e) => {
+                      e.currentTarget.onerror = null;
+                      e.currentTarget.src =
+                        "/assets/images/project-fallback.svg";
+                    }}
+                  />
+                </a>
+                <div className="work-copy">
+                  <h3>{project.projectName}</h3>
+                  <p>{project.projectDesc}</p>
+                  {project.footerLink ? (
+                    <div className="work-links">
+                      {project.footerLink.map((link) => (
+                        <a
+                          key={link.url}
+                          href={link.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {link.name}
+                        </a>
+                      ))}
+                    </div>
+                  ) : null}
                 </div>
-              );
-            })}
-          </div>
+              </article>
+            );
+          })}
         </div>
-      </div>
+      </section>
     </Fade>
   );
 }

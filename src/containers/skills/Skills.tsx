@@ -1,62 +1,31 @@
-import React, {useContext} from "react";
-import "./Skills.scss";
-import SoftwareSkill from "../../components/softwareSkills/SoftwareSkill";
+"use client";
+
+import React from "react";
 import {skillsSection} from "../../portfolio";
 import {Fade} from "../../components/reveal/Reveal";
-import StyleContext from "../../contexts/StyleContext";
 
 export default function Skills() {
-  const {isDark} = useContext(StyleContext);
-  if (!skillsSection.display) {
-    return null;
-  }
+  if (!skillsSection.display) return null;
+
   return (
-    <div className={isDark ? "dark-mode main" : "main"} id="skills">
-      <div className="skills-main-div">
-        <Fade left duration={1000}>
-          <div className="skills-image-div">
-            <img
-              alt="Developer at work"
-              src="/assets/images/developerActivity.svg"
-            />
+    <Fade bottom duration={900} distance="24px">
+      <section className="section" id="skills">
+        <p className="section-kicker">Practice</p>
+        <h2 className="section-title">{skillsSection.title}</h2>
+        <p className="section-lede">{skillsSection.subTitle}</p>
+        <div className="craft-grid">
+          <ul className="craft-points">
+            {skillsSection.skills.map((skill) => (
+              <li key={skill}>{skill}</li>
+            ))}
+          </ul>
+          <div className="skill-cloud" aria-label="Technologies">
+            {skillsSection.softwareSkills.map((skill) => (
+              <span key={skill}>{skill}</span>
+            ))}
           </div>
-        </Fade>
-        <Fade right duration={1000}>
-          <div className="skills-text-div">
-            <h2
-              className={isDark ? "dark-mode skills-heading" : "skills-heading"}
-            >
-              {skillsSection.title}{" "}
-            </h2>
-            <p
-              className={
-                isDark
-                  ? "dark-mode subTitle skills-text-subtitle"
-                  : "subTitle skills-text-subtitle"
-              }
-            >
-              {skillsSection.subTitle}
-            </p>
-            <SoftwareSkill />
-            <div>
-              {skillsSection.skills.map((skills, i) => {
-                return (
-                  <p
-                    key={i}
-                    className={
-                      isDark
-                        ? "dark-mode subTitle skills-text"
-                        : "subTitle skills-text"
-                    }
-                  >
-                    {skills}
-                  </p>
-                );
-              })}
-            </div>
-          </div>
-        </Fade>
-      </div>
-    </div>
+        </div>
+      </section>
+    </Fade>
   );
 }

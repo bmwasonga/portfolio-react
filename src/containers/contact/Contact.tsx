@@ -1,56 +1,27 @@
-import React, {useContext} from "react";
-import "./Contact.scss";
-import SocialMedia from "../../components/socialMedia/SocialMedia";
+"use client";
+
+import React from "react";
 import {contactInfo} from "../../portfolio";
 import {Fade} from "../../components/reveal/Reveal";
-import StyleContext from "../../contexts/StyleContext";
 
 export default function Contact() {
-  const {isDark} = useContext(StyleContext);
   return (
-    <Fade bottom duration={1000} distance="20px">
-      <div className="main contact-margin-top" id="contact">
-        <div className="contact-div-main">
-          <div className="contact-header">
-            <h2 className="heading contact-title">{contactInfo.title}</h2>
-            <p
-              className={
-                isDark
-                  ? "dark-mode contact-subtitle"
-                  : "subTitle contact-subtitle"
-              }
-            >
-              {contactInfo.subtitle}
-            </p>
-            <div
-              className={
-                isDark ? "dark-mode contact-text-div" : "contact-text-div"
-              }
-            >
-              <a className="contact-detail" href={"tel:" + contactInfo.number}>
-                {contactInfo.number}
-              </a>
-              <br />
-              <br />
-              <a
-                className="contact-detail-email"
-                href={"mailto:" + contactInfo.email_address}
-              >
-                {contactInfo.email_address}
-              </a>
-              <br />
-              <br />
-              <SocialMedia />
-            </div>
-          </div>
-          <div className="contact-image-div">
-            <img
-              alt="Contact illustration"
-              src="/assets/images/contactMailDark.svg"
-            />
+    <Fade bottom duration={900} distance="24px">
+      <section className="section contact" id="contact">
+        <p className="section-kicker">Contact</p>
+        <h2 className="section-title">{contactInfo.title}</h2>
+        <div className="contact-panel">
+          <p className="section-lede" style={{marginBottom: 0}}>
+            {contactInfo.subtitle}
+          </p>
+          <div className="contact-links">
+            <a href={`mailto:${contactInfo.email_address}`}>
+              {contactInfo.email_address}
+            </a>
+            <a href={`tel:${contactInfo.number}`}>{contactInfo.number}</a>
           </div>
         </div>
-      </div>
+      </section>
     </Fade>
   );
 }

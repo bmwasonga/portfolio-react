@@ -1,46 +1,36 @@
 "use client";
 
-import React, { useContext, useEffect, useState } from "react";
-import "./Header.scss";
+import React, {useContext, useEffect, useState} from "react";
 import ToggleSwitch from "../ToggleSwitch/ToggleSwitch";
 import StyleContext from "../../contexts/StyleContext";
 import {
   greeting,
   workExperiences,
   skillsSection,
-  openSource,
-  blogSection,
-  talkSection,
-  achievementSection,
   bigProjects,
+  writingSection,
 } from "../../portfolio";
 
-function Header() {
-  const { isDark } = useContext(StyleContext);
+export default function Header() {
+  const {isDark} = useContext(StyleContext);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
     onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("scroll", onScroll, {passive: true});
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  type NavLink = { href: string; label: string };
+  type NavLink = {href: string; label: string};
   const links: NavLink[] = (
     [
-      skillsSection.display && { href: "#skills", label: "Skills" },
-      workExperiences.display && { href: "#experience", label: "Experience" },
-      bigProjects.display && { href: "#projects", label: "Projects" },
-      openSource.display && { href: "#opensource", label: "Open Source" },
-      achievementSection.display && {
-        href: "#achievements",
-        label: "Achievements",
-      },
-      blogSection.display && { href: "#blogs", label: "Blog" },
-      talkSection.display && { href: "#talks", label: "Talks" },
-      { href: "#contact", label: "Contact" },
+      bigProjects.display && {href: "#projects", label: "Work"},
+      workExperiences.display && {href: "#experience", label: "Experience"},
+      skillsSection.display && {href: "#skills", label: "Craft"},
+      writingSection.display && {href: "#writing", label: "Writing"},
+      {href: "#contact", label: "Contact"},
     ] as Array<NavLink | false>
   ).filter((link): link is NavLink => Boolean(link));
 
@@ -53,7 +43,7 @@ function Header() {
       <header className="header">
         <a href="#greeting" className="logo" onClick={() => setOpen(false)}>
           <span className="logo-brace">&lt;</span>
-          <span className="logo-name">{greeting.username}</span>
+          {greeting.username}
           <span className="logo-brace">/&gt;</span>
         </a>
 
@@ -86,5 +76,3 @@ function Header() {
     </div>
   );
 }
-
-export default Header;

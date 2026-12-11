@@ -8,7 +8,7 @@ export type StyleContextValue = {
 };
 
 const StyleContext = createContext<StyleContextValue>({
-  isDark: true,
+  isDark: false,
   changeTheme: () => undefined,
 });
 

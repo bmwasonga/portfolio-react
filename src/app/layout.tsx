@@ -26,8 +26,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    {media: "(prefers-color-scheme: light)", color: "#f4f7fa"},
-    {media: "(prefers-color-scheme: dark)", color: "#071014"},
+    {media: "(prefers-color-scheme: light)", color: "#f3f5f4"},
+    {media: "(prefers-color-scheme: dark)", color: "#0a1214"},
   ],
 };
 
@@ -58,10 +58,6 @@ export default function RootLayout({children}: {children: ReactNode}) {
         <link
           href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
           rel="stylesheet"
-        />
-        <link
-          rel="stylesheet"
-          href="https://cdn.jsdelivr.net/gh/FortAwesome/Font-Awesome@5.13.0/css/all.min.css"
         />
       </head>
       <body className="font-sans antialiased">{children}</body>
