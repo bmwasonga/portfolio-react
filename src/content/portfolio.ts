@@ -184,8 +184,8 @@ export const craft = {
 };
 
 export const nav = [
-  {href: "/", label: "Home"},
   {href: "/experience", label: "Experience"},
   {href: "/work", label: "Work"},
+  {href: site.resume, label: "Resume", external: true},
   {href: "/#contact", label: "Contact"},
 ];
