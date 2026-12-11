@@ -1,10 +1,9 @@
 "use client";
 
-import React from "react";
-import {contactInfo} from "../../portfolio";
-import {Fade} from "../../components/reveal/Reveal";
+import {contactInfo} from "@/content/portfolio";
+import {Fade} from "@/components/ui/reveal";
 
-export default function Contact() {
+export function Contact() {
   return (
     <Fade bottom duration={900} distance="24px">
       <section className="contact-band" id="contact">

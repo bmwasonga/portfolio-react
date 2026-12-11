@@ -1,11 +1,10 @@
 "use client";
 
-import React from "react";
 import Image from "next/image";
-import {bigProjects} from "../../portfolio";
-import {Fade} from "../../components/reveal/Reveal";
+import {bigProjects} from "@/content/portfolio";
+import {Fade} from "@/components/ui/reveal";
 
-export default function StartupProject() {
+export function Work() {
   if (!bigProjects.display) return null;
 
   return (

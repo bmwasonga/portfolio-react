@@ -1,6 +1,6 @@
 "use client";
 
-import React, {useEffect, useRef, useState, type ReactNode} from "react";
+import {useEffect, useRef, useState, type ReactNode} from "react";
 
 type RevealProps = {
   children: ReactNode;
@@ -13,7 +13,7 @@ type RevealProps = {
   right?: boolean;
 };
 
-function Reveal({
+export function Reveal({
   children,
   duration = 900,
   delay = 0,
@@ -31,10 +31,13 @@ function Reveal({
     if (!node || typeof IntersectionObserver === "undefined") return undefined;
 
     const rect = node.getBoundingClientRect();
-    const alreadyInView = rect.top < window.innerHeight && rect.bottom > 0;
-    if (alreadyInView) return undefined;
+    if (rect.top < window.innerHeight && rect.bottom > 0) return undefined;
 
-    setVisible(false);
+    let cancelled = false;
+    const frame = requestAnimationFrame(() => {
+      if (!cancelled) setVisible(false);
+    });
+
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
@@ -45,7 +48,12 @@ function Reveal({
       {threshold: 0.12, rootMargin: "0px 0px -6% 0px"}
     );
     observer.observe(node);
-    return () => observer.disconnect();
+
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+    };
   }, [delay]);
 
   let transform = `translateY(${distance})`;
@@ -71,9 +79,3 @@ function Reveal({
 export function Fade(props: RevealProps) {
   return <Reveal {...props} />;
 }
-
-export function Slide(props: RevealProps) {
-  return <Reveal {...props} />;
-}
-
-export default Reveal;

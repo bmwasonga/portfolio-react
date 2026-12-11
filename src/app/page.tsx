@@ -1,5 +1,5 @@
-import Main from "../containers/Main";
+import {PortfolioShell} from "@/components/portfolio-shell";
 
 export default function Home() {
-  return <Main />;
+  return <PortfolioShell />;
 }

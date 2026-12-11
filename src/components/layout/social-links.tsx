@@ -1,5 +1,4 @@
-import React from "react";
-import {socialMediaLinks} from "../../portfolio";
+import {socialMediaLinks} from "@/content/portfolio";
 
 const links = [
   {key: "github", label: "GitHub", href: socialMediaLinks.github},
@@ -15,7 +14,7 @@ const links = [
   {key: "twitter", label: "X", href: socialMediaLinks.twitter},
 ] as const;
 
-export default function SocialMedia() {
+export function SocialLinks() {
   if (!socialMediaLinks.display) return null;
 
   return (

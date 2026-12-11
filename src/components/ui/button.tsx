@@ -1,5 +1,3 @@
-import React from "react";
-
 type ButtonProps = {
   text: string;
   className?: string;
@@ -8,7 +6,7 @@ type ButtonProps = {
   variant?: "solid" | "ghost";
 };
 
-export default function Button({
+export function Button({
   text,
   className,
   href,

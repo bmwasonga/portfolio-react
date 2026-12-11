@@ -1,10 +1,9 @@
 "use client";
 
-import React from "react";
-import {workExperiences} from "../../portfolio";
-import {Fade} from "../../components/reveal/Reveal";
+import {workExperiences} from "@/content/portfolio";
+import {Fade} from "@/components/ui/reveal";
 
-export default function WorkExperience() {
+export function Experience() {
   if (!workExperiences.display) return null;
 
   return (
@@ -17,7 +16,10 @@ export default function WorkExperience() {
         </p>
         <div className="experience-list">
           {workExperiences.experience.map((job) => (
-            <article key={`${job.company}-${job.date}`} className="experience-row">
+            <article
+              key={`${job.company}-${job.date}`}
+              className="experience-row"
+            >
               <p className="experience-date">{job.date}</p>
               <div>
                 <h3 className="experience-role">{job.role}</h3>

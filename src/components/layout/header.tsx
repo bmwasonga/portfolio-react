@@ -1,18 +1,18 @@
 "use client";
 
-import React, {useContext, useEffect, useState} from "react";
-import ToggleSwitch from "../ToggleSwitch/ToggleSwitch";
-import StyleContext from "../../contexts/StyleContext";
+import {useEffect, useState} from "react";
+import {ThemeToggle} from "@/components/ui/theme-toggle";
+import {useTheme} from "@/providers/theme-provider";
 import {
   greeting,
   workExperiences,
   skillsSection,
   bigProjects,
   writingSection,
-} from "../../portfolio";
+} from "@/content/portfolio";
 
-export default function Header() {
-  const {isDark} = useContext(StyleContext);
+export function Header() {
+  const {isDark} = useTheme();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -77,7 +77,7 @@ export default function Header() {
               </li>
             ))}
             <li className="theme-item">
-              <ToggleSwitch />
+              <ThemeToggle />
             </li>
           </ul>
         </nav>

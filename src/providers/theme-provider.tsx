@@ -1,8 +1,14 @@
 "use client";
 
-import {createContext, useCallback, useSyncExternalStore} from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useSyncExternalStore,
+  type ReactNode,
+} from "react";
 
-export type StyleContextValue = {
+export type ThemeContextValue = {
   isDark: boolean;
   changeTheme: () => void;
 };
@@ -35,21 +41,25 @@ function writeTheme(isDark: boolean) {
   emit();
 }
 
-export function useThemeState(): StyleContextValue {
+const ThemeContext = createContext<ThemeContextValue>({
+  isDark: false,
+  changeTheme: () => undefined,
+});
+
+export function useTheme(): ThemeContextValue {
+  return useContext(ThemeContext);
+}
+
+export function ThemeProvider({children}: {children: ReactNode}) {
   const isDark = useSyncExternalStore(subscribe, readTheme, () => false);
 
   const changeTheme = useCallback(() => {
     writeTheme(!readTheme());
   }, []);
 
-  return {isDark, changeTheme};
+  return (
+    <ThemeContext.Provider value={{isDark, changeTheme}}>
+      {children}
+    </ThemeContext.Provider>
+  );
 }
-
-const StyleContext = createContext<StyleContextValue>({
-  isDark: false,
-  changeTheme: () => undefined,
-});
-
-export const StyleProvider = StyleContext.Provider;
-
-export default StyleContext;

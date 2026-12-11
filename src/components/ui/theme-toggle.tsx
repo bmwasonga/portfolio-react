@@ -1,10 +1,9 @@
 "use client";
 
-import React, {useContext} from "react";
-import StyleContext from "../../contexts/StyleContext";
+import {useTheme} from "@/providers/theme-provider";
 
-export default function ToggleSwitch() {
-  const {isDark, changeTheme} = useContext(StyleContext);
+export function ThemeToggle() {
+  const {isDark, changeTheme} = useTheme();
 
   return (
     <button

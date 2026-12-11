@@ -1,10 +1,9 @@
 "use client";
 
-import React from "react";
-import {skillsSection} from "../../portfolio";
-import {Fade} from "../../components/reveal/Reveal";
+import {skillsSection} from "@/content/portfolio";
+import {Fade} from "@/components/ui/reveal";
 
-export default function Skills() {
+export function Craft() {
   if (!skillsSection.display) return null;
 
   return (
