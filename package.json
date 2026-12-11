@@ -2,6 +2,9 @@
   "name": "bmwasonga.github.io",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=20.9.0"
+  },
   "scripts": {
     "predeploy": "yarn build",
     "dev": "node fetch.js && next dev",
