@@ -4,6 +4,7 @@ import {socialMediaLinks} from "../../portfolio";
 const links = [
   {key: "github", label: "GitHub", href: socialMediaLinks.github},
   {key: "linkedin", label: "LinkedIn", href: socialMediaLinks.linkedin},
+  {key: "behance", label: "Behance", href: socialMediaLinks.behance},
   {
     key: "gmail",
     label: "Email",

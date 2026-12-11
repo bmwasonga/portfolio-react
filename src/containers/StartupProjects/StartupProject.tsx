@@ -10,7 +10,7 @@ export default function StartupProject() {
   return (
     <Fade bottom duration={1000} distance="32px">
       <section className="section section-work" id="projects">
-        <p className="section-kicker">Portfolio</p>
+        <p className="section-kicker">Case studies</p>
         <h2 className="section-title">{bigProjects.title}</h2>
         <p className="section-lede">{bigProjects.subtitle}</p>
 
@@ -42,12 +42,24 @@ export default function StartupProject() {
                     {n}
                   </p>
                   <h3>{project.projectName}</h3>
+                  {(project.role || project.year) && (
+                    <p className="work-meta">
+                      {[project.role, project.year].filter(Boolean).join(" · ")}
+                    </p>
+                  )}
                   <p>{project.projectDesc}</p>
+                  {project.tags?.length ? (
+                    <ul className="work-tags" aria-label="Tags">
+                      {project.tags.map((tag) => (
+                        <li key={tag}>{tag}</li>
+                      ))}
+                    </ul>
+                  ) : null}
                   {project.footerLink ? (
                     <div className="work-links">
                       {project.footerLink.map((link) => (
                         <a
-                          key={link.url}
+                          key={link.url + link.name}
                           href={link.url}
                           target="_blank"
                           rel="noopener noreferrer"

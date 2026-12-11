@@ -566,7 +566,7 @@
 }
 
 .work-copy h3 {
-  margin: 0 0 0.8rem;
+  margin: 0 0 0.45rem;
   font-family: var(--font-display);
   font-size: clamp(1.7rem, 3vw, 2.35rem);
   font-weight: 750;
@@ -574,14 +574,48 @@
   line-height: 1.05;
 }
 
-.work-copy p {
-  margin: 0 0 1.25rem;
+.work-meta {
+  margin: 0 0 0.85rem !important;
+  font-size: 0.92rem !important;
+  font-weight: 560;
+  letter-spacing: -0.01em;
+  color: var(--color-tide) !important;
+}
+
+.work-copy > p:not(.work-index):not(.work-meta) {
+  margin: 0 0 1.15rem;
   color: var(--color-muted);
   font-size: 1.05rem;
   line-height: 1.7;
 }
 
-.dark-mode .work-copy p {
+.work-tags {
+  list-style: none;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.work-tags li {
+  font-size: 0.8rem;
+  font-weight: 560;
+  letter-spacing: -0.01em;
+  padding: 0.32rem 0.62rem;
+  border-radius: 0.3rem;
+  border: 1px solid color-mix(in oklab, var(--color-ink) 10%, transparent);
+  background: color-mix(in oklab, white 55%, transparent);
+  color: var(--color-ink-soft);
+}
+
+.dark-mode .work-tags li {
+  border-color: color-mix(in oklab, white 12%, transparent);
+  background: color-mix(in oklab, white 4%, transparent);
+  color: color-mix(in oklab, var(--color-paper) 82%, transparent);
+}
+
+.dark-mode .work-copy > p:not(.work-index):not(.work-meta) {
   color: color-mix(in oklab, var(--color-paper) 66%, transparent);
 }
 

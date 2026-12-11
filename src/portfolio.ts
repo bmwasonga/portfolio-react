@@ -4,6 +4,9 @@ export type Project = {
   image: string;
   projectName: string;
   projectDesc: string;
+  role?: string;
+  year?: string;
+  tags?: string[];
   footerLink?: FooterLink[];
 };
 
@@ -30,6 +33,7 @@ const greeting = {
 const socialMediaLinks = {
   github: "https://github.com/bmwasonga",
   linkedin: "https://www.linkedin.com/in/benwasonga/",
+  behance: "https://www.behance.net/benwasonga",
   gmail: "bmwasonga@gmail.com",
   twitter: "https://twitter.com/ItsWasonga",
   display: true,
@@ -103,20 +107,29 @@ const workExperiences = {
 
 const bigProjects = {
   title: "Selected work",
-  subtitle: "Product engineering and community platforms.",
+  subtitle: "Product case studies and community platforms.",
   projects: [
     {
-      image: "/assets/images/gonasi-cover.svg",
+      image: "/assets/images/gonasi-cover.jpg",
       projectName: "Gonasi",
+      role: "Frontend product engineering",
+      year: "2024",
+      tags: ["React", "Next.js", "Supabase", "Learning UX"],
       projectDesc:
-        "Interactive course builder for guided learning outcomes. Frontend product work with modern JS and Supabase-backed flows.",
-      footerLink: [{name: "Visit Gonasi", url: "https://www.gonasi.com/"}],
+        "Interactive course builder for guided learning outcomes. Shipped product UI for lesson flows, progress, and Supabase-backed student journeys.",
+      footerLink: [
+        {name: "Visit Gonasi", url: "https://www.gonasi.com/"},
+        {name: "Behance", url: "https://www.behance.net/benwasonga"},
+      ],
     },
     {
-      image: "/assets/images/reactdevske-og.png",
+      image: "/assets/images/reactdevske-cover.jpg",
       projectName: "ReactDevsKe",
+      role: "Community platform + frontend",
+      year: "2021 – Present",
+      tags: ["React", "Community", "Next.js", "RenderCon"],
       projectDesc:
-        "Community home for React Developer Community Kenya — meetups, learning, and RenderCon energy.",
+        "Community home for React Developer Community Kenya — meetups, learning paths, and the energy behind RenderCon Kenya.",
       footerLink: [
         {
           name: "GitHub",
@@ -126,13 +139,17 @@ const bigProjects = {
           name: "Community",
           url: "https://kommunity.com/reactjs-developer-community-kenya-reactdevske",
         },
+        {name: "Behance", url: "https://www.behance.net/benwasonga"},
       ],
     },
     {
       image: "/assets/images/socks.png",
       projectName: "Socks World",
+      role: "Full-stack experiment",
+      year: "2021",
+      tags: ["React", "MongoDB", "Stripe"],
       projectDesc:
-        "E-commerce experiment with React, MongoDB, and Stripe payments.",
+        "E-commerce experiment exploring catalog UX, cart flow, and Stripe checkout with a React + MongoDB stack.",
       footerLink: [
         {
           name: "View code",
@@ -145,9 +162,14 @@ const bigProjects = {
 };
 
 const writingSection = {
-  title: "Writing",
-  subtitle: "Notes on building, community, and craft.",
+  title: "Writing & portfolio",
+  subtitle: "Case studies, notes, and community signal.",
   links: [
+    {
+      label: "Behance",
+      url: "https://www.behance.net/benwasonga",
+      description: "Visual case studies and selected product work.",
+    },
     {
       label: "Hashnode",
       url: "https://wasonga.hashnode.dev/",
