@@ -1,3 +1,4 @@
+import type {CSSProperties} from "react";
 import Image from "next/image";
 import {site} from "@/content/portfolio";
 
@@ -11,15 +12,27 @@ export function Hero() {
           fill
           priority
           sizes="100vw"
-          style={{objectFit: "cover", objectPosition: "center 40%"}}
+          style={{objectFit: "cover", objectPosition: "center 35%"}}
         />
       </div>
+      <p className="hero-rail" aria-hidden="true">
+        Nairobi · Frontend · 2026
+      </p>
       <div className="wrap hero-copy">
-        <p className="eyebrow">{site.role}</p>
-        <h1>{site.name}</h1>
-        <h2>{site.headline}</h2>
-        <p>{site.blurb}</p>
-        <div className="actions">
+        <p className="eyebrow hero-stage" style={{"--s": 0} as CSSProperties}>
+          {site.role}
+        </p>
+        <h1 className="hero-name hero-stage" style={{"--s": 1} as CSSProperties}>
+          <span>{site.first}</span>
+          <span>{site.last}</span>
+        </h1>
+        <h2 className="hero-stage" style={{"--s": 2} as CSSProperties}>
+          {site.headline}
+        </h2>
+        <p className="hero-blurb hero-stage" style={{"--s": 3} as CSSProperties}>
+          {site.blurb}
+        </p>
+        <div className="actions hero-stage" style={{"--s": 4} as CSSProperties}>
           <a className="btn" href="#contact">
             Contact me
           </a>
@@ -32,7 +45,7 @@ export function Hero() {
             Resume
           </a>
         </div>
-        <div className="social">
+        <div className="social hero-stage" style={{"--s": 5} as CSSProperties}>
           {site.social.map((item) => (
             <a
               key={item.url}

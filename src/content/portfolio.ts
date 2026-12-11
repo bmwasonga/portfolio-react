@@ -20,6 +20,8 @@ export type Job = {
 
 export const site = {
   name: "Ben Wasonga",
+  first: "Ben",
+  last: "Wasonga",
   role: "Senior Frontend Engineer · Nairobi",
   headline: "Interfaces that feel alive.",
   blurb:
@@ -75,9 +77,7 @@ export const projects: Project[] = [
     tags: ["React", "MongoDB", "Stripe"],
     summary:
       "Commerce experiment exploring catalog UX, cart flow, and Stripe checkout.",
-    links: [
-      {name: "Code", url: "https://github.com/bmwasonga/socks-world"},
-    ],
+    links: [{name: "Code", url: "https://github.com/bmwasonga/socks-world"}],
   },
 ];
 
@@ -85,18 +85,18 @@ export const experience: Job[] = [
   {
     role: "Senior Frontend Engineer",
     company: "SilverBirch Studios",
-    date: "2025 – Present",
+    date: "2025",
     summary: "Remote product frontend for React and Next.js applications.",
     highlights: [
       "Ship accessible UI with React, Next.js, and Tailwind",
-      "REST/GraphQL integrations with Redux Toolkit and RTK Query",
-      "Quality automation with Selenium, Cucumber, and Gherkin",
+      "REST/GraphQL with Redux Toolkit and RTK Query",
+      "Quality automation with Selenium, Cucumber, Gherkin",
     ],
   },
   {
     role: "Community Organizer & Frontend Developer",
     company: "ReactDevsKe",
-    date: "2021 – Present",
+    date: "2021",
     summary:
       "Co-lead for East Africa’s React community — meetups, mentoring, RenderCon Kenya.",
     highlights: [
@@ -107,7 +107,7 @@ export const experience: Job[] = [
   {
     role: "Technical Support Engineer",
     company: "Storyblok",
-    date: "2022 – 2024",
+    date: "2022",
     summary: "Enterprise headless CMS support across web, API, and SaaS.",
     highlights: [
       "Owned support end-to-end against SLAs",
@@ -117,7 +117,7 @@ export const experience: Job[] = [
   {
     role: "Earlier frontend roles",
     company: "Marathon · Sokoplace · FicLin",
-    date: "2021 – 2022",
+    date: "2021",
     summary:
       "Nairobi product frontend — including a React → Next.js + TypeScript migration at FicLin.",
   },

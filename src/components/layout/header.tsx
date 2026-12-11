@@ -16,7 +16,7 @@ export function Header() {
   const [solid, setSolid] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setSolid(window.scrollY > 40);
+    const onScroll = () => setSolid(window.scrollY > 36);
     onScroll();
     window.addEventListener("scroll", onScroll, {passive: true});
     return () => window.removeEventListener("scroll", onScroll);
@@ -26,9 +26,9 @@ export function Header() {
     <div className={`nav ${solid || open ? "is-solid" : ""}`}>
       <div className="wrap nav-inner">
         <a href="#top" className="brand" onClick={() => setOpen(false)}>
-          <span>&lt;</span>
+          <em>&lt;</em>
           {site.name}
-          <span>/&gt;</span>
+          <em>/&gt;</em>
         </a>
 
         <button
