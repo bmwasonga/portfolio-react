@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     template: "%s · Ben Wasonga",
   },
   description:
-    "Nairobi-based Senior Frontend Engineer. React / Next.js products, ReactDevsKe co-leader, former Storyblok engineer.",
+    "Senior Frontend Engineer with 5 years experience in React and Next.js — product teams, Storyblok enterprise CMS, and ReactDevsKe community leadership.",
   authors: [{name: "Ben Wasonga", url: "https://wasonga.me"}],
   creator: "Ben Wasonga",
   icons: {

@@ -8,9 +8,12 @@ export function Work() {
       <div className="wrap">
         <Reveal>
           <div className="section-head">
-            <p className="eyebrow">Case studies</p>
+            <p className="eyebrow">Impact</p>
             <h2>Selected work</h2>
-            <p>Product engineering and community platforms.</p>
+            <p>
+              A short list of production and community platforms — not
+              experiments.
+            </p>
           </div>
         </Reveal>
 

@@ -9,7 +9,7 @@ export function Craft() {
           <div className="section-head">
             <p className="eyebrow">Practice</p>
             <h2>Craft</h2>
-            <p>What I reach for when shipping product.</p>
+            <p>How five years of delivery shows up in the work.</p>
           </div>
         </Reveal>
         <div className="craft-grid">

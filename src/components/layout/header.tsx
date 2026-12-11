@@ -4,10 +4,9 @@ import {useEffect, useState} from "react";
 import {site} from "@/content/portfolio";
 
 const links = [
-  {href: "#work", label: "Work"},
   {href: "#experience", label: "Experience"},
+  {href: "#work", label: "Selected work"},
   {href: "#craft", label: "Craft"},
-  {href: "#writing", label: "Writing"},
   {href: "#contact", label: "Contact"},
 ];
 

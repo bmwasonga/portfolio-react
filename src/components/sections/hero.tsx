@@ -16,7 +16,7 @@ export function Hero() {
         />
       </div>
       <p className="hero-rail" aria-hidden="true">
-        Nairobi · Frontend · 2026
+        5 years · Frontend · Nairobi
       </p>
       <div className="wrap hero-copy">
         <p className="eyebrow hero-stage" style={{"--s": 0} as CSSProperties}>
@@ -33,8 +33,8 @@ export function Hero() {
           {site.blurb}
         </p>
         <div className="actions hero-stage" style={{"--s": 4} as CSSProperties}>
-          <a className="btn" href="#contact">
-            Contact me
+          <a className="btn" href="#experience">
+            View experience
           </a>
           <a
             className="btn btn-ghost"

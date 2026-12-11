@@ -531,7 +531,7 @@
 
 .job {
   display: grid;
-  grid-template-columns: 8.5rem 1fr;
+  grid-template-columns: 11rem 1fr;
   gap: 1.5rem 2.5rem;
   padding: 2.1rem 0;
   border-bottom: 1px solid var(--color-line);
@@ -542,6 +542,12 @@
   transform: translateX(0.4rem);
 }
 
+.job-year {
+  display: grid;
+  gap: 0.35rem;
+  align-content: start;
+}
+
 .job time {
   font-family: var(--font-display);
   font-size: clamp(2rem, 3.5vw, 2.8rem);
@@ -549,6 +555,13 @@
   letter-spacing: -0.05em;
   line-height: 0.95;
   color: color-mix(in oklab, var(--color-tide) 45%, var(--color-ink));
+}
+
+.job-year span {
+  font-size: 0.84rem;
+  font-weight: 520;
+  color: var(--color-mute);
+  letter-spacing: -0.01em;
 }
 
 .job h3 {
