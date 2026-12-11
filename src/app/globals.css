@@ -141,8 +141,13 @@
   transition: opacity 0.2s ease;
 }
 
-.nav-links a:hover {
+.nav-links a:hover,
+.nav-links a.is-active {
   opacity: 1;
+}
+
+.nav-links a.is-active {
+  border-bottom: 1px solid color-mix(in oklab, currentColor 45%, transparent);
 }
 
 .nav-toggle {
@@ -357,6 +362,43 @@
   }
 }
 
+/* Page hero */
+.page-hero {
+  padding: 8.5rem 0 3.5rem;
+  background:
+    radial-gradient(800px 360px at 85% 0%, rgba(24, 169, 149, 0.14), transparent 55%),
+    linear-gradient(180deg, #eef3ef, transparent 70%);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.page-hero-inner {
+  max-width: 44rem;
+}
+
+.page-hero .eyebrow {
+  color: var(--color-tide);
+}
+
+.page-hero h1 {
+  margin: 0.35rem 0 0.9rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 7vw, 4.6rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 0.94;
+}
+
+.page-hero-lede {
+  margin: 0 0 1.5rem;
+  color: var(--color-mute);
+  font-size: 1.12rem;
+  max-width: 38rem;
+}
+
+.page-hero .btn-ghost {
+  color: var(--color-ink);
+}
+
 /* Sections */
 .section {
   padding: 7rem 0;
@@ -364,9 +406,30 @@
   contain-intrinsic-size: 900px;
 }
 
+.section-tight-top {
+  padding-top: 3.5rem;
+}
+
 .section-head {
   margin-bottom: 3rem;
   max-width: 38rem;
+}
+
+.section-head-row {
+  max-width: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  align-items: end;
+}
+
+.section-head-row > div {
+  max-width: 38rem;
+}
+
+.section-head-row .btn-ghost {
+  color: var(--color-ink);
 }
 
 .section-head .eyebrow {
@@ -522,77 +585,97 @@
   }
 }
 
-/* Experience — oversized years */
-.jobs {
+/* Experience showcase */
+.xp-list {
   display: grid;
-  gap: 0;
-  border-top: 1px solid var(--color-line);
+  gap: 1.35rem;
 }
 
-.job {
-  display: grid;
-  grid-template-columns: 11rem 1fr;
-  gap: 1.5rem 2.5rem;
-  padding: 2.1rem 0;
-  border-bottom: 1px solid var(--color-line);
-  transition: transform 0.25s ease;
+.xp-card {
+  padding: 1.75rem 1.6rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0.35rem;
+  background:
+    linear-gradient(145deg, color-mix(in oklab, var(--color-tide) 6%, transparent), transparent 55%),
+    color-mix(in oklab, white 55%, transparent);
+  transition: transform 0.25s ease, border-color 0.25s ease;
 }
 
-.job:hover {
-  transform: translateX(0.4rem);
+.xp-card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in oklab, var(--color-tide) 35%, var(--color-line));
 }
 
-.job-year {
-  display: grid;
-  gap: 0.35rem;
-  align-content: start;
+.xp-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: 0.95rem;
 }
 
-.job time {
+.xp-focus {
+  margin: 0 0 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-tide);
+}
+
+.xp-card h2 {
+  margin: 0 0 0.25rem;
   font-family: var(--font-display);
-  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  font-size: clamp(1.45rem, 2.6vw, 1.95rem);
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.xp-card .co {
+  margin: 0;
+  font-weight: 640;
+  color: var(--color-soft);
+}
+
+.xp-card-meta {
+  display: grid;
+  gap: 0.25rem;
+  align-content: start;
+  text-align: right;
+}
+
+.xp-card-meta time {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
   font-weight: 800;
   letter-spacing: -0.05em;
   line-height: 0.95;
-  color: color-mix(in oklab, var(--color-tide) 45%, var(--color-ink));
+  color: color-mix(in oklab, var(--color-tide) 50%, var(--color-ink));
 }
 
-.job-year span {
-  font-size: 0.84rem;
-  font-weight: 520;
-  color: var(--color-mute);
-  letter-spacing: -0.01em;
-}
-
-.job h3 {
-  margin: 0 0 0.2rem;
-  font-family: var(--font-display);
-  font-size: clamp(1.35rem, 2.2vw, 1.7rem);
-  letter-spacing: -0.035em;
-}
-
-.job .co {
-  margin: 0 0 0.65rem;
-  color: var(--color-tide);
-  font-weight: 640;
-}
-
-.job p,
-.job li {
+.xp-card-meta span {
+  font-size: 0.86rem;
   color: var(--color-mute);
 }
 
-.job ul {
-  margin: 0.75rem 0 0;
-  padding-left: 1.1rem;
+.xp-summary {
+  margin: 0 0 1rem;
+  max-width: 48rem;
+  color: var(--color-mute);
+  font-size: 1.05rem;
+}
+
+.xp-highlights {
+  margin: 0 0 1.15rem;
+  padding-left: 1.15rem;
+  color: var(--color-mute);
+  display: grid;
+  gap: 0.4rem;
 }
 
 @media (max-width: 700px) {
-  .job,
-  .job:hover {
-    grid-template-columns: 1fr;
-    gap: 0.45rem;
-    transform: none;
+  .xp-card-meta {
+    text-align: left;
   }
 }
 
@@ -827,8 +910,7 @@
   .hero-stage,
   .hero-bg img,
   .work-media img,
-  .job,
-  .write a,
+  .xp-card,
   .btn {
     animation: none !important;
     transition: none !important;

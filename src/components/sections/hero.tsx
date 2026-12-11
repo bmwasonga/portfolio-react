@@ -1,5 +1,6 @@
 import type {CSSProperties} from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {site} from "@/content/portfolio";
 
 export function Hero() {
@@ -33,9 +34,9 @@ export function Hero() {
           {site.blurb}
         </p>
         <div className="actions hero-stage" style={{"--s": 4} as CSSProperties}>
-          <a className="btn" href="#experience">
-            View experience
-          </a>
+          <Link className="btn" href="/experience">
+            Experience showcase
+          </Link>
           <a
             className="btn btn-ghost"
             href={site.resume}

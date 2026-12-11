@@ -2,20 +2,22 @@ import Image from "next/image";
 import {projects} from "@/content/portfolio";
 import {Reveal} from "@/components/ui/reveal";
 
-export function Work() {
+export function Work({bare = false}: {bare?: boolean}) {
   return (
-    <section className="section" id="work">
+    <section className={`section${bare ? " section-tight-top" : ""}`} id="work">
       <div className="wrap">
-        <Reveal>
-          <div className="section-head">
-            <p className="eyebrow">Impact</p>
-            <h2>Selected work</h2>
-            <p>
-              A short list of production and community platforms — not
-              experiments.
-            </p>
-          </div>
-        </Reveal>
+        {!bare ? (
+          <Reveal>
+            <div className="section-head">
+              <p className="eyebrow">Impact</p>
+              <h2>Selected work</h2>
+              <p>
+                Production and community platforms shaped by five years of
+                frontend delivery.
+              </p>
+            </div>
+          </Reveal>
+        ) : null}
 
         <div className="work-list">
           {projects.map((project, index) => (

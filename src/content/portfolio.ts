@@ -11,12 +11,15 @@ export type Project = {
 };
 
 export type Job = {
+  id: string;
   role: string;
   company: string;
   date: string;
   range: string;
   summary: string;
+  focus: string;
   highlights?: string[];
+  stack?: string[];
 };
 
 export const site = {
@@ -26,7 +29,7 @@ export const site = {
   role: "Senior Frontend Engineer · 5 years · Nairobi",
   headline: "Five years shipping interfaces that hold up in production.",
   blurb:
-    "React and Next.js engineer with experience across product teams, enterprise CMS platforms, and community systems — from delivery to mentoring.",
+    "React and Next.js engineer across product teams, enterprise CMS platforms, and community systems — delivery, mentoring, and clear technical communication.",
   resume:
     "https://drive.google.com/file/d/17cLscsRbXPHNCms1XqNkOZi65qSampa0/view?usp=sharing",
   hero: "/assets/images/hero.jpg",
@@ -41,10 +44,12 @@ export const site = {
 
 export const experience: Job[] = [
   {
+    id: "silverbirch",
     role: "Senior Frontend Engineer",
     company: "SilverBirch Studios",
     date: "2025",
     range: "Jan 2025 – Present",
+    focus: "Product frontend leadership",
     summary:
       "Leading frontend delivery on React and Next.js product work for remote teams — performance, accessibility, and reliable release cadence.",
     highlights: [
@@ -53,12 +58,15 @@ export const experience: Job[] = [
       "Raise quality bars with Selenium, Cucumber, and Gherkin automation",
       "Partner with design and backend to ship accessible, production-ready UI",
     ],
+    stack: ["React", "Next.js", "TypeScript", "Tailwind", "GraphQL", "RTK Query"],
   },
   {
+    id: "storyblok",
     role: "Technical Support Engineer",
     company: "Storyblok",
     date: "2022",
     range: "Jul 2022 – Jan 2024",
+    focus: "Enterprise headless CMS",
     summary:
       "1.5 years supporting enterprise headless CMS customers across web, API, and SaaS — translating complex platform issues into clear solutions.",
     highlights: [
@@ -67,12 +75,15 @@ export const experience: Job[] = [
       "Guided implementations with React, Next.js, and Astro",
       "Worked in Salesforce and Zendesk; contributed to test automation",
     ],
+    stack: ["Storyblok", "React", "Next.js", "Astro", "APIs", "SaaS"],
   },
   {
+    id: "reactdevske",
     role: "Community Organizer & Frontend Developer",
     company: "React Developer Community Kenya",
     date: "2021",
     range: "May 2021 – Present",
+    focus: "Community systems & mentoring",
     summary:
       "Co-leading East Africa’s React community for 5 years — meetups, mentoring, learning programs, and RenderCon Kenya.",
     highlights: [
@@ -81,33 +92,44 @@ export const experience: Job[] = [
       "Support RenderCon Kenya as a community builder",
       "Ship community-facing frontend for ReactDevsKe",
     ],
+    stack: ["React", "Next.js", "Community", "Mentoring", "RenderCon"],
   },
   {
+    id: "marathon",
     role: "Frontend Engineer",
     company: "Marathon",
     date: "2022",
     range: "Apr 2022 – Jun 2022",
+    focus: "Experience design products",
     summary:
       "Product and service experience work in Nairobi — frontend delivery for people-centered digital products.",
+    stack: ["React", "Frontend", "UX collaboration"],
   },
   {
+    id: "sokoplace",
     role: "Frontend Developer",
     company: "Sokoplace",
     date: "2021",
     range: "Nov 2021 – Mar 2022",
-    summary: "Frontend product development for Nairobi-based product experiences.",
+    focus: "Product frontend",
+    summary:
+      "Frontend product development for Nairobi-based product experiences.",
+    stack: ["React", "JavaScript"],
   },
   {
+    id: "ficlin",
     role: "Frontend Web Developer",
     company: "FicLin",
     date: "2021",
     range: "May 2021 – Sep 2021",
+    focus: "Migration & design systems",
     summary:
       "Startup frontend delivery with a focus on migration and reusable UI systems.",
     highlights: [
       "Migrated the product from React to Next.js and TypeScript",
       "Mentored juniors on Chakra UI patterns and smaller reusable components",
     ],
+    stack: ["React", "Next.js", "TypeScript", "Chakra UI"],
   },
 ];
 
@@ -161,3 +183,10 @@ export const craft = {
     "Testing",
   ],
 };
+
+export const nav = [
+  {href: "/", label: "Home"},
+  {href: "/experience", label: "Experience"},
+  {href: "/work", label: "Work"},
+  {href: "/#contact", label: "Contact"},
+];
