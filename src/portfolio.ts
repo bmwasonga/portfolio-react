@@ -20,10 +20,10 @@ const greeting = {
   kicker: "Senior Frontend Engineer · Nairobi",
   title: "Interfaces that feel alive.",
   subTitle:
-    "I ship resilient React and Next.js products — headless CMS, community platforms, and teaching complex ideas clearly.",
+    "Resilient React and Next.js products — headless CMS, community platforms, and teaching complex ideas clearly.",
   resumeLink:
     "https://drive.google.com/file/d/17cLscsRbXPHNCms1XqNkOZi65qSampa0/view?usp=sharing",
-  heroImage: "/assets/images/reactdevske-og.png",
+  heroImage: "/assets/images/hero-nairobi-tide.jpg",
   displayGreeting: true,
 };
 

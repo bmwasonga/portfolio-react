@@ -26,8 +26,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    {media: "(prefers-color-scheme: light)", color: "#f3f5f4"},
-    {media: "(prefers-color-scheme: dark)", color: "#0a1214"},
+    {media: "(prefers-color-scheme: light)", color: "#f5f6f3"},
+    {media: "(prefers-color-scheme: dark)", color: "#070e11"},
   ],
 };
 
@@ -56,7 +56,7 @@ export default function RootLayout({children}: {children: ReactNode}) {
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
           rel="stylesheet"
         />
       </head>

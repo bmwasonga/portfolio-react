@@ -15,11 +15,31 @@ export default function Greeting() {
         <div className="hero-scrim" />
       </div>
       <div className="hero-content">
-        <p className="hero-kicker">{greeting.kicker}</p>
-        <h1 className="hero-brand">{greeting.username}</h1>
-        <p className="hero-headline">{greeting.title}</p>
-        <p className="hero-copy">{greeting.subTitle}</p>
-        <div className="hero-actions">
+        <p className="hero-kicker hero-stage" style={{"--stage": 0} as React.CSSProperties}>
+          {greeting.kicker}
+        </p>
+        <h1
+          className="hero-brand hero-stage"
+          style={{"--stage": 1} as React.CSSProperties}
+        >
+          {greeting.username}
+        </h1>
+        <p
+          className="hero-headline hero-stage"
+          style={{"--stage": 2} as React.CSSProperties}
+        >
+          {greeting.title}
+        </p>
+        <p
+          className="hero-copy hero-stage"
+          style={{"--stage": 3} as React.CSSProperties}
+        >
+          {greeting.subTitle}
+        </p>
+        <div
+          className="hero-actions hero-stage"
+          style={{"--stage": 4} as React.CSSProperties}
+        >
           <Button text="Contact me" href="#contact" />
           <Button
             text="Resume"
@@ -28,7 +48,9 @@ export default function Greeting() {
             variant="ghost"
           />
         </div>
-        <SocialMedia />
+        <div className="hero-stage" style={{"--stage": 5} as React.CSSProperties}>
+          <SocialMedia />
+        </div>
       </div>
     </section>
   );
