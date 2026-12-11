@@ -30,8 +30,7 @@ export const site = {
   headline: "Five years shipping interfaces that hold up in production.",
   blurb:
     "React and Next.js engineer across product teams, enterprise CMS platforms, and community systems — delivery, mentoring, and clear technical communication.",
-  resume:
-    "https://drive.google.com/file/d/17cLscsRbXPHNCms1XqNkOZi65qSampa0/view?usp=sharing",
+  resume: "https://flowcv.com/resume/kdv4n3vds2",
   hero: "/assets/images/hero.jpg",
   email: "bmwasonga@gmail.com",
   phone: "+254701598106",
